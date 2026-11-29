@@ -1,5 +1,9 @@
 # Changelog
 
+## [Automated] - 2026-11-29
+### FEATURE
+- Add built‑in request body parser middleware: Introduces a lightweight, zero‑dependency body‑parser that automatically handles JSON, URL‑encoded, and multipart/form‑data payloads. This removes the need for external parsers, improves performance, and simplifies route handling.
+
 ## [Automated] - 2026-11-28
 ### FEATURE
 - Graceful Shutdown and Signal Handling: Introduce built‑in graceful shutdown to ensure yantraverse stops accepting new requests on SIGTERM/SIGINT, drains existing connections, and exits cleanly. This improves reliability during deployments and prevents request loss.

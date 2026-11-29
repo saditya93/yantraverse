@@ -1,19 +1,22 @@
 {
-  "date": "2026-11-28",
+  "date": "2026-11-29",
   "category": "FEATURE",
-  "title": "Graceful Shutdown and Signal Handling",
-  "description": "Introduce built‑in graceful shutdown to ensure yantraverse stops accepting new requests on SIGTERM/SIGINT, drains existing connections, and exits cleanly. This improves reliability during deployments and prevents request loss.",
+  "title": "Add built‑in request body parser middleware",
+  "description": "Introduces a lightweight, zero‑dependency body‑parser that automatically handles JSON, URL‑encoded, and multipart/form‑data payloads. This removes the need for external parsers, improves performance, and simplifies route handling.",
   "complexity": 7,
   "estimatedLoc": 180,
   "filesAffected": [
-    "src/shutdown.js",
-    "src/server.js",
-    "test/shutdown.test.js"
+    "src/middleware/bodyParser.js",
+    "src/app.js",
+    "test/bodyParser.test.js"
   ],
   "testCases": [
-    "Verify that on SIGTERM the server stops accepting new connections and returns 503 for subsequent requests",
-    "Confirm that in‑flight requests are allowed to complete before the process exits, with a timeout fallback"
+    "Parse a valid JSON payload and expose it on req.body",
+    "Parse a URL‑encoded form payload and expose it on req.body",
+    "Parse a multipart/form‑data request with a file upload and expose fields and file metadata on req.body",
+    "Return a 400 error for malformed JSON payload",
+    "Reject payloads exceeding the configured size limit"
   ],
-  "acceptance": "When the process receives SIGTERM or SIGINT, yantraverse must stop accepting new connections, respond with 503 to any new request, wait for all active requests to finish (up to a configurable timeout), log each shutdown step, and then exit with code 0. If the timeout expires, the process must force‑exit with code 1.",
-  "reason": "Production deployments and container orchestrators require reliable shutdown to avoid dropped requests and data corruption. Adding this feature eliminates a common operational risk and aligns yantraverse with best‑practice Node.js server behavior."
+  "acceptance": "All test cases pass; the middleware can be added via app.use(bodyParser({limit: '1mb'})) and correctly populates req.body for supported content types while handling errors and size limits gracefully.",
+  "reason": "Developers frequently need to parse request bodies; providing a first‑class, zero‑dependency parser eliminates extra packages, reduces bundle size, and aligns with yantraverse's goal of a production‑ready, lightweight framework."
 }
