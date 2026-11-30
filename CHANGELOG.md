@@ -1,5 +1,9 @@
 # Changelog
 
+## [Automated] - 2026-11-30
+### FEATURE
+- Add JSON Schema Request Validation Middleware: Introduce a zero‑dependency middleware that validates request bodies, query strings, and URL params against JSON Schema definitions attached to route handlers. This prevents malformed data from reaching business logic, reduces boilerplate validation code, and improves security and reliability.
+
 ## [Automated] - 2026-11-29
 ### FEATURE
 - Add built‑in request body parser middleware: Introduces a lightweight, zero‑dependency body‑parser that automatically handles JSON, URL‑encoded, and multipart/form‑data payloads. This removes the need for external parsers, improves performance, and simplifies route handling.

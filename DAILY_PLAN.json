@@ -1,22 +1,21 @@
 {
-  "date": "2026-11-29",
+  "date": "2026-11-30",
   "category": "FEATURE",
-  "title": "Add built‑in request body parser middleware",
-  "description": "Introduces a lightweight, zero‑dependency body‑parser that automatically handles JSON, URL‑encoded, and multipart/form‑data payloads. This removes the need for external parsers, improves performance, and simplifies route handling.",
+  "title": "Add JSON Schema Request Validation Middleware",
+  "description": "Introduce a zero‑dependency middleware that validates request bodies, query strings, and URL params against JSON Schema definitions attached to route handlers. This prevents malformed data from reaching business logic, reduces boilerplate validation code, and improves security and reliability.",
   "complexity": 7,
   "estimatedLoc": 180,
   "filesAffected": [
-    "src/middleware/bodyParser.js",
-    "src/app.js",
-    "test/bodyParser.test.js"
+    "src/middleware/validation.js",
+    "src/router.js",
+    "test/validation.test.js"
   ],
   "testCases": [
-    "Parse a valid JSON payload and expose it on req.body",
-    "Parse a URL‑encoded form payload and expose it on req.body",
-    "Parse a multipart/form‑data request with a file upload and expose fields and file metadata on req.body",
-    "Return a 400 error for malformed JSON payload",
-    "Reject payloads exceeding the configured size limit"
+    "Validate that a POST request with a body matching the schema passes and reaches the handler",
+    "Validate that a POST request with a missing required field returns 400 with a clear error message",
+    "Validate that query string validation works for GET routes",
+    "Validate that validation errors are logged without exposing stack traces"
   ],
-  "acceptance": "All test cases pass; the middleware can be added via app.use(bodyParser({limit: '1mb'})) and correctly populates req.body for supported content types while handling errors and size limits gracefully.",
-  "reason": "Developers frequently need to parse request bodies; providing a first‑class, zero‑dependency parser eliminates extra packages, reduces bundle size, and aligns with yantraverse's goal of a production‑ready, lightweight framework."
+  "acceptance": "All new tests pass, existing test suite remains green, documentation updated with usage examples, and the middleware can be enabled per‑route via an optional `validate` property in the route definition.",
+  "reason": "Ensuring input data integrity is a common source of bugs and security issues. Providing first‑class validation out‑of‑the‑box removes the need for developers to add third‑party libraries or repetitive code, aligning with Yantraverse's zero‑dependency, production‑ready philosophy."
 }
