@@ -1,7 +1,7 @@
 {
   "name": "yantravese",
-  "version": "0.0.210-daily.20261130",
-  "description": "Zero‑dependency, type‑safe Node.js framework that delivers Express‑style simplicity with built‑in ultra‑fast routing, AI/edge runtimes, and automatic OpenAPI/GraphQL scaffolding.",
+  "version": "0.0.211-daily.20261201",
+  "description": "Zero‑dependency, type‑safe Node.js framework that gives you Express‑style simplicity with ultra‑fast routing, AI‑ready edge runtimes, and auto‑generated OpenAPI/GraphQL scaffolding.",
   "main": "index.js",
   "types": "types/index.d.ts",
   "exports": {
@@ -51,7 +51,6 @@
     "llm",
     "openapi",
     "graphql",
-    "http2",
     "http3",
     "cloudflare-workers",
     "bun-runtime",
@@ -62,11 +61,16 @@
     "microservices",
     "low-latency",
     "nextjs-alternative",
-    "ai-ops",
     "prompt-engineering",
     "genai",
     "edge-ai",
-    "streaming-apis"
+    "streaming-apis",
+    "ai-agent",
+    "llm-ops",
+    "edge-functions",
+    "web5",
+    "privacy-first",
+    "zero-trust"
   ],
   "author": "",
   "license": "MIT",
