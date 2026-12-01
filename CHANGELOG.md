@@ -1,5 +1,9 @@
 # Changelog
 
+## [Automated] - 2026-12-01
+### FEATURE
+- Add JSON Schema Request Validation Middleware: Provides automatic validation of request bodies, query parameters, and URL params against JSON schemas defined per route. Prevents malformed data from reaching handlers, reduces boilerplate, and improves security and reliability.
+
 ## [Automated] - 2026-11-30
 ### FEATURE
 - Add JSON Schema Request Validation Middleware: Introduce a zero‑dependency middleware that validates request bodies, query strings, and URL params against JSON Schema definitions attached to route handlers. This prevents malformed data from reaching business logic, reduces boilerplate validation code, and improves security and reliability.
