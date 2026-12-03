@@ -1,5 +1,9 @@
 # Changelog
 
+## [Automated] - 2026-12-03
+### FEATURE
+- Add Built-in Request Body Parser Middleware: Provides automatic parsing of JSON and URL‑encoded request bodies with configurable size limits. Eliminates the need for external parsers, improves developer ergonomics, and adds security checks for oversized payloads.
+
 ## [Automated] - 2026-12-01
 ### FEATURE
 - Add JSON Schema Request Validation Middleware: Provides automatic validation of request bodies, query parameters, and URL params against JSON schemas defined per route. Prevents malformed data from reaching handlers, reduces boilerplate, and improves security and reliability.

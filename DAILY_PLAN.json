@@ -1,21 +1,21 @@
 {
-  "date": "2026-12-01",
+  "date": "2026-12-03",
   "category": "FEATURE",
-  "title": "Add JSON Schema Request Validation Middleware",
-  "description": "Provides automatic validation of request bodies, query parameters, and URL params against JSON schemas defined per route. Prevents malformed data from reaching handlers, reduces boilerplate, and improves security and reliability.",
+  "title": "Add Built-in Request Body Parser Middleware",
+  "description": "Provides automatic parsing of JSON and URL‑encoded request bodies with configurable size limits. Eliminates the need for external parsers, improves developer ergonomics, and adds security checks for oversized payloads.",
   "complexity": 7,
   "estimatedLoc": 180,
   "filesAffected": [
-    "src/middleware/validation.js",
-    "src/router.js",
-    "test/validation.test.js"
+    "src/middleware/bodyParser.js",
+    "src/app.js",
+    "test/bodyParser.test.js"
   ],
   "testCases": [
-    "Valid request passes and reaches handler",
-    "Invalid request returns 400 with detailed error message",
-    "Validation works for body, query, and params separately",
-    "Custom error formatter can be injected"
+    "Should parse valid JSON payload and attach it to req.body",
+    "Should parse valid URL‑encoded payload and attach it to req.body",
+    "Should reject payloads exceeding the configured size limit with a 413 response",
+    "Should ignore unsupported Content‑Type and leave req.body undefined"
   ],
-  "acceptance": "All new tests pass, existing test suite remains green, validation middleware can be attached to any route via router.validate(schema) and returns 400 on schema violations with a JSON error payload.",
-  "reason": "Ensures data integrity at the framework level, cutting down on repetitive validation code in applications and mitigating common security issues caused by unchecked input."
+  "acceptance": "All test cases pass, bodyParser middleware is exported from the framework, integrated into the default middleware stack, and documented in the README with usage examples and configuration options.",
+  "reason": "Most applications need request body parsing; adding a native, zero‑dependency solution reduces boilerplate, improves security, and aligns with the framework's goal of being production‑ready out of the box."
 }
