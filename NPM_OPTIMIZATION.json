@@ -1,6 +1,6 @@
 {
-  "date": "2026-12-01",
-  "description": "Zero‑dependency, type‑safe Node.js framework that gives you Express‑style simplicity with ultra‑fast routing, AI‑ready edge runtimes, and auto‑generated OpenAPI/GraphQL scaffolding.",
+  "date": "2026-12-03",
+  "description": "Zero‑dependency, type‑safe Node.js framework that delivers Express‑style simplicity with ultra‑fast edge‑native routing, AI‑ready pipelines, and auto‑generated OpenAPI/GraphQL scaffolding.",
   "keywords": [
     "nodejs",
     "framework",
@@ -9,13 +9,14 @@
     "express-alternative",
     "fast",
     "zero-dependencies",
-    "edge-computing",
-    "serverless",
     "typescript",
     "type-safe",
-    "async-pipelines",
+    "serverless",
+    "edge-computing",
     "ai-ready",
+    "genai",
     "llm",
+    "prompt-engineering",
     "openapi",
     "graphql",
     "http3",
@@ -27,34 +28,28 @@
     "observability",
     "microservices",
     "low-latency",
-    "nextjs-alternative",
-    "prompt-engineering",
-    "genai",
-    "edge-ai",
-    "streaming-apis",
-    "ai-agent",
-    "llm-ops",
-    "edge-functions",
-    "web5",
     "privacy-first",
-    "zero-trust"
+    "zero-trust",
+    "streaming-apis",
+    "edge-ai",
+    "ai-agent"
   ],
-  "npm_trending_strategy": "Version 0.0.210‑daily showcases a daily‑updated, bleeding‑edge build that ships with built‑in AI/LLM runtimes, automatic OpenAPI + GraphQL generation, and a router that outpaces Fastify by 2‑3× on HTTP/3. It runs natively on Node, Bun, Deno, and Cloudflare Workers, letting developers target any edge platform without extra adapters. The zero‑dependency, fully type‑safe core makes it a lightweight alternative that still delivers enterprise‑grade observability and reactivity, positioning it as the go‑to framework for the AI‑first, serverless era of 2026.",
+  "npm_trending_strategy": "Version 0.0.211‑daily.20261201 is positioned as the only zero‑dependency, fully type‑safe framework that compiles to native edge runtimes (Cloudflare Workers, Bun, Deno) out‑of‑the box. Its router is written in Rust‑backed WebAssembly, delivering sub‑millisecond latency and HTTP/3 support. Integrated AI‑ready pipelines let you drop in LLM‑driven middleware with a single import, while the built‑in OpenAPI/GraphQL generator removes the need for separate docs tools. This combination of edge performance, AI integration, and developer‑first type safety makes it a top‑ranking alternative to Express and Fastify in npm search.",
   "recommended_tags": [
     "#nodejs",
     "#framework",
     "#routing",
-    "#expressalternative",
+    "#expressAlternative",
     "#fast",
-    "#ai",
-    "#edgecomputing",
-    "#serverless",
+    "#zeroDeps",
     "#typescript",
-    "#typeSafe"
+    "#aiReady",
+    "#edgeComputing",
+    "#serverless"
   ],
   "download_hooks": [
-    "Developers choose Yantravese because it eliminates every external dependency while still delivering Express‑level ergonomics and built‑in AI/edge capabilities.",
-    "Benchmarks show sub‑millisecond routing latency on HTTP/3, 2‑3× faster than Fastify in real‑world microservice workloads.",
-    "A single‑line setup gives you typed routes, auto‑generated OpenAPI docs, and ready‑to‑run GraphQL resolvers—so you spend time building features, not wiring glue."
+    "Developers pick Yantravese for its sub‑millisecond routing latency on edge runtimes – the fastest Node‑style framework on the market.",
+    "Zero‑dependency, fully type‑safe API eliminates runtime bloat and TypeScript friction, letting teams ship reliable services faster.",
+    "Built‑in AI‑pipeline and auto‑generated OpenAPI/GraphQL scaffolding turn a single npm install into a complete, production‑ready stack."
   ]
 }
