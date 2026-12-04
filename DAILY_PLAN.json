@@ -1,21 +1,22 @@
 {
-  "date": "2026-12-03",
+  "date": "2026-12-04",
   "category": "FEATURE",
-  "title": "Add Built-in Request Body Parser Middleware",
-  "description": "Provides automatic parsing of JSON and URL‑encoded request bodies with configurable size limits. Eliminates the need for external parsers, improves developer ergonomics, and adds security checks for oversized payloads.",
+  "title": "Add Built‑in Request Body Parser Middleware",
+  "description": "Introduces a lightweight, zero‑dependency body‑parser that supports JSON and URL‑encoded payloads with configurable size limits. This eliminates the need for external parsers, reduces boilerplate, and improves security by rejecting oversized or malformed bodies early in the request pipeline.",
   "complexity": 7,
   "estimatedLoc": 180,
   "filesAffected": [
-    "src/middleware/bodyParser.js",
+    "src/bodyParser.js",
     "src/app.js",
     "test/bodyParser.test.js"
   ],
   "testCases": [
-    "Should parse valid JSON payload and attach it to req.body",
-    "Should parse valid URL‑encoded payload and attach it to req.body",
-    "Should reject payloads exceeding the configured size limit with a 413 response",
-    "Should ignore unsupported Content‑Type and leave req.body undefined"
+    "Parse a valid JSON payload and verify req.body contains the expected object",
+    "Parse a valid URL‑encoded payload and verify req.body contains the expected key/value pairs",
+    "Reject a JSON payload exceeding the configured size limit with a 413 response",
+    "Return a 400 error for malformed JSON payload",
+    "Ensure middleware passes control to next handler when body is empty and method is GET/HEAD"
   ],
-  "acceptance": "All test cases pass, bodyParser middleware is exported from the framework, integrated into the default middleware stack, and documented in the README with usage examples and configuration options.",
-  "reason": "Most applications need request body parsing; adding a native, zero‑dependency solution reduces boilerplate, improves security, and aligns with the framework's goal of being production‑ready out of the box."
+  "acceptance": "All test cases pass, bodyParser middleware integrates seamlessly with existing routing and middleware chain, respects configured limits, and returns appropriate HTTP status codes (200 for success, 400 for malformed JSON, 413 for payload too large). Documentation and JSDoc are added, and the changelog records the new feature.",
+  "reason": "Current yantraverse projects must pull in external body‑parsing libraries, increasing bundle size and potential security surface. Providing a native, configurable parser streamlines development, aligns with the framework’s zero‑dependency philosophy, and enhances request handling robustness for production workloads."
 }

@@ -1,5 +1,9 @@
 # Changelog
 
+## [Automated] - 2026-12-04
+### FEATURE
+- Add Built‑in Request Body Parser Middleware: Introduces a lightweight, zero‑dependency body‑parser that supports JSON and URL‑encoded payloads with configurable size limits. This eliminates the need for external parsers, reduces boilerplate, and improves security by rejecting oversized or malformed bodies early in the request pipeline.
+
 ## [Automated] - 2026-12-03
 ### FEATURE
 - Add Built-in Request Body Parser Middleware: Provides automatic parsing of JSON and URL‑encoded request bodies with configurable size limits. Eliminates the need for external parsers, improves developer ergonomics, and adds security checks for oversized payloads.
