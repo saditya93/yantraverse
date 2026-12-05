@@ -1,6 +1,6 @@
 {
   "name": "yantravese",
-  "version": "0.0.213-daily.20261204",
+  "version": "0.0.214-daily.20261205",
   "description": "Zero‑dependency, type‑safe Node.js framework that delivers Express‑style simplicity with ultra‑fast edge‑native routing, built‑in AI pipelines, and automatic OpenAPI/GraphQL scaffolding.",
   "main": "index.js",
   "types": "types/index.d.ts",
@@ -67,6 +67,10 @@
     "zero-trust",
     "streaming-apis",
     "ai-agent",
+    "web5",
+    "aiops",
+    "llmops",
+    "edge-runtime",
     "next-gen"
   ],
   "author": "",

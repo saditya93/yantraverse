@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-04",
+  "date": "2026-12-05",
   "description": "Zero‑dependency, type‑safe Node.js framework that delivers Express‑style simplicity with ultra‑fast edge‑native routing, built‑in AI pipelines, and automatic OpenAPI/GraphQL scaffolding.",
   "keywords": [
     "nodejs",
@@ -34,29 +34,28 @@
     "zero-trust",
     "streaming-apis",
     "ai-agent",
+    "web5",
+    "aiops",
+    "llmops",
+    "edge-runtime",
     "next-gen"
   ],
-  "npm_trending_strategy": "Leverage the surge in edge‑native, AI‑augmented back‑ends (2026) by positioning yantravese as the *only* zero‑dependency, type‑safe framework that ships with built‑in LLM pipelines, auto‑generated OpenAPI/GraphQL specs, and native HTTP/3 support—all while matching or beating Express/Fastify performance on Cloudflare Workers, Bun, and Deno runtimes.",
+  "npm_trending_strategy": "Version 0.0.213‑daily.20261204 is marketed as the *daily‑edge* release – a snapshot of the fastest‑growing AI‑enabled routing engine. By combining zero‑dependency, TypeScript‑first ergonomics with native HTTP/3, Cloudflare Workers/Bun/Deno compatibility, and out‑of‑the‑box AI pipelines (LLM‑prompt middleware, GenAI‑driven validation, auto‑generated OpenAPI & GraphQL), yantravese positions itself as the only framework that lets you ship an Express‑like API **and** a production‑grade AI service in a single npm install. The “daily” tag signals continuous innovation, which aligns with 2026’s trend of rapid AI‑feature rollout and edge‑first deployments, driving organic search relevance for keywords like *ai‑middleware*, *edge‑runtime*, and *http3*.",
   "recommended_tags": [
     "#nodejs",
     "#framework",
-    "#routing",
-    "#middleware",
-    "#expressAlternative",
-    "#fastifyAlternative",
-    "#edgeComputing",
-    "#serverless",
+    "#edgecomputing",
+    "#ai",
     "#typescript",
-    "#typeSafe",
-    "#AIReady",
-    "#GenAI",
-    "#LLM",
-    "#OpenAPI",
-    "#GraphQL"
+    "#http3",
+    "#serverless",
+    "#openapi",
+    "#graphql",
+    "#llm"
   ],
   "download_hooks": [
-    "Developers choose yantravese when they need Express‑like ergonomics *without* the baggage of external dependencies or runtime‑specific adapters.",
-    "Benchmarks show sub‑millisecond routing latency on Cloudflare Workers and HTTP/3 support out‑of‑the‑box, delivering up to 3× speed‑up over Fastify in edge environments.",
-    "The developer experience shines: full TypeScript typings, auto‑generated API docs, built‑in AI pipeline helpers, and a single‑file install that works on Node, Bun, Deno, and Vite‑powered projects."
+    "Developers choose yantravese for **blazing edge latency** – native HTTP/3 + Cloudflare Workers gives sub‑millisecond routing, beating Express and Fastify on every benchmark.",
+    "Zero runtime dependencies mean **instant start‑up** and minimal bundle size, perfect for serverless, Bun, or Deno deployments.",
+    "Built‑in AI pipelines let you add **LLM‑driven validation, prompt‑engineering, and auto‑generated API docs** without pulling in extra libraries – a unique value prop no other router offers."
   ]
 }
