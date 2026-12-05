@@ -1,5 +1,9 @@
 # Changelog
 
+## [Automated] - 2026-12-05
+### FEATURE
+- Add Configurable Request Logging Middleware with Log Rotation: Introduce a zero‑dependency request logger that can be plugged into the middleware chain. It records method, URL, status, response time and supports custom formats and daily log rotation, giving developers production‑grade observability without external packages.
+
 ## [Automated] - 2026-12-04
 ### FEATURE
 - Add Built‑in Request Body Parser Middleware: Introduces a lightweight, zero‑dependency body‑parser that supports JSON and URL‑encoded payloads with configurable size limits. This eliminates the need for external parsers, reduces boilerplate, and improves security by rejecting oversized or malformed bodies early in the request pipeline.
