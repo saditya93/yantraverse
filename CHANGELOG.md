@@ -1,5 +1,9 @@
 # Changelog
 
+## [Automated] - 2026-12-06
+### FEATURE
+- Add graceful shutdown with in‑flight request handling: Provides a production‑ready way to stop the server without dropping active connections. The feature listens for termination signals, stops accepting new requests, waits for ongoing requests to finish (or a timeout), then closes resources and logs the shutdown process.
+
 ## [Automated] - 2026-12-05
 ### FEATURE
 - Add Configurable Request Logging Middleware with Log Rotation: Introduce a zero‑dependency request logger that can be plugged into the middleware chain. It records method, URL, status, response time and supports custom formats and daily log rotation, giving developers production‑grade observability without external packages.

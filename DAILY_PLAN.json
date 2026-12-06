@@ -1,22 +1,18 @@
 {
-  "date": "2026-12-05",
+  "date": "2026-12-06",
   "category": "FEATURE",
-  "title": "Add Configurable Request Logging Middleware with Log Rotation",
-  "description": "Introduce a zero‑dependency request logger that can be plugged into the middleware chain. It records method, URL, status, response time and supports custom formats and daily log rotation, giving developers production‑grade observability without external packages.",
+  "title": "Add graceful shutdown with in‑flight request handling",
+  "description": "Provides a production‑ready way to stop the server without dropping active connections. The feature listens for termination signals, stops accepting new requests, waits for ongoing requests to finish (or a timeout), then closes resources and logs the shutdown process.",
   "complexity": 7,
   "estimatedLoc": 180,
   "filesAffected": [
-    "src/middleware/logger.js",
-    "src/utils/logRotator.js",
-    "src/index.js",
-    "test/logger.test.js"
+    "src/server.js",
+    "test/server.test.js"
   ],
   "testCases": [
-    "Verify that a request generates a log entry with the default format",
-    "Verify that a custom format function overrides the default output",
-    "Verify that logs are rotated daily and old files are archived",
-    "Verify that logger does not break request flow on I/O errors"
+    "Simulate SIGTERM and verify server stops accepting new connections while existing request completes within the timeout",
+    "Trigger graceful shutdown with a long‑running request and ensure the request is allowed to finish before the process exits"
   ],
-  "acceptance": "- Middleware can be added via app.use(logger())\n- Default log format matches \"[ISO] METHOD URL STATUS TIMEms\"\n- Custom format function receives (req, res, duration) and its return value is written to the log file\n- Log files are created in a configurable directory and rotated each day, keeping at most 7 days of logs\n- Errors during file write are caught, logged to console, and do not affect the response",
-  "reason": "Observability is a critical production requirement. Providing a built‑in, configurable logger eliminates the need for external packages, keeps the framework lightweight, and improves debugging and monitoring for all yantraverse applications."
+  "acceptance": "When a termination signal (SIGTERM/SIGINT) is received, the server must stop accepting new connections, wait up to 30 seconds for all in‑flight requests to complete, then close all listeners and exit with code 0. Logs must indicate start and successful completion of shutdown, and if the timeout expires, remaining connections are force‑closed and an error is logged.",
+  "reason": "Ensures zero‑downtime deployments and prevents abrupt connection drops, a critical reliability requirement for production services using yantraverse."
 }
