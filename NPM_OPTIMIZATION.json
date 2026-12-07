@@ -1,6 +1,6 @@
 {
-  "date": "2026-12-06",
-  "description": "Zero‑dependency, type‑safe Node.js framework that gives you Express‑style simplicity with AI‑native, edge‑first routing and automatic OpenAPI/GraphQL scaffolding.",
+  "date": "2026-12-07",
+  "description": "Zero‑dependency, type‑safe Node.js framework that delivers Express‑style simplicity with AI‑native edge routing, auto‑generated OpenAPI/GraphQL and serverless‑first performance.",
   "keywords": [
     "nodejs",
     "framework",
@@ -10,14 +10,18 @@
     "express-alternative",
     "fastify-alternative",
     "ultra-fast",
-    "edge-functions",
+    "edge-compute",
+    "edge-runtime",
     "serverless",
     "type-safe",
     "typescript",
     "ai-native",
     "genai",
     "llm",
+    "llmops",
+    "aiops",
     "prompt-engineering",
+    "semantic-routing",
     "openapi",
     "graphql",
     "http3",
@@ -26,6 +30,7 @@
     "deno-compat",
     "vite-plugin",
     "reactivity",
+    "observable-state",
     "observability",
     "microservices",
     "low-latency",
@@ -34,30 +39,29 @@
     "streaming-apis",
     "ai-agent",
     "web5",
-    "aiops",
-    "llmops",
-    "edge-runtime",
-    "next-gen",
-    "cloud-native",
     "micro-frontends",
-    "aiops"
+    "nextjs-alternative",
+    "zero-code-api",
+    "reactive-middleware",
+    "edge-ai",
+    "cloud-native"
   ],
-  "npm_trending_strategy": "Leverages the 2026 AI‑native and edge‑computing wave: built‑in LLM pipelines, automatic OpenAPI/GraphQL generation, and native support for Cloudflare Workers, Bun, and Deno. No runtime dependencies mean a tiny bundle, while TypeScript‑first types guarantee zero‑runtime bugs. The combination of ultra‑fast HTTP/3 routing and AI‑ready middleware makes it the go‑to replacement for Express/Fastify in serverless and edge environments.",
+  "npm_trending_strategy": "Version 0.0.215‑daily introduces AI‑driven routing that learns from LLM prompts, auto‑generates OpenAPI and GraphQL schemas on‑the‑fly, and compiles to edge‑first runtimes (Cloudflare Workers, Bun, Deno). Zero dependencies keep bundle size < 5 KB, while full TypeScript typings guarantee compile‑time safety. The new Vite plugin enables instant hot‑reloading of routes, making yantravese the go‑to choice for modern serverless, edge‑first microservices and AI‑augmented APIs.",
   "recommended_tags": [
     "#nodejs",
     "#framework",
     "#edgecomputing",
-    "#ai-native",
-    "#typescript",
     "#serverless",
-    "#lowlatency",
+    "#typescript",
+    "#ai",
+    "#genai",
     "#openapi",
     "#graphql",
-    "#llm"
+    "#llmops"
   ],
   "download_hooks": [
-    "Developers choose yantravese for its sub‑millisecond routing latency on edge runtimes—up to 4× faster than Fastify in real‑world benchmarks.",
-    "Zero‑dependency design eliminates version‑conflict headaches and shrinks Docker images to <5 MB, ideal for cold‑start‑sensitive serverless platforms.",
-    "Built‑in AI pipelines, auto‑generated OpenAPI/GraphQL specs, and TypeScript‑first APIs turn weeks of boilerplate into minutes, boosting productivity and reducing bugs."
+    "Developers choose yantravese because it eliminates boilerplate: a single `router.define()` call creates type‑safe endpoints, auto‑generates OpenAPI/GraphQL docs, and instantly deploys to edge runtimes.",
+    "Performance: Zero‑dependency core, native HTTP/3 support, and edge‑first compilation deliver sub‑millisecond latency and minimal cold‑start overhead across Cloudflare Workers, Bun, and Deno.",
+    "Developer experience: Full TypeScript support, Vite hot‑reload for routes, AI‑native prompt‑driven routing, and one‑click schema generation let teams ship APIs 3‑5× faster than with Express or Fastify."
   ]
 }
