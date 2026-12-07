@@ -1,5 +1,9 @@
 # Changelog
 
+## [Automated] - 2026-12-07
+### FEATURE
+- Add Built‑in Body Parser Middleware (JSON & URL‑encoded): Provides automatic parsing of request bodies for JSON and URL‑encoded payloads with configurable size limits and proper error handling. This removes the need for external parsers, simplifies API development, and prevents malformed payloads from reaching route handlers.
+
 ## [Automated] - 2026-12-06
 ### FEATURE
 - Add graceful shutdown with in‑flight request handling: Provides a production‑ready way to stop the server without dropping active connections. The feature listens for termination signals, stops accepting new requests, waits for ongoing requests to finish (or a timeout), then closes resources and logs the shutdown process.

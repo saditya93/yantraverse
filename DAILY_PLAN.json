@@ -1,18 +1,21 @@
 {
-  "date": "2026-12-06",
+  "date": "2026-12-07",
   "category": "FEATURE",
-  "title": "Add graceful shutdown with in‑flight request handling",
-  "description": "Provides a production‑ready way to stop the server without dropping active connections. The feature listens for termination signals, stops accepting new requests, waits for ongoing requests to finish (or a timeout), then closes resources and logs the shutdown process.",
+  "title": "Add Built‑in Body Parser Middleware (JSON & URL‑encoded)",
+  "description": "Provides automatic parsing of request bodies for JSON and URL‑encoded payloads with configurable size limits and proper error handling. This removes the need for external parsers, simplifies API development, and prevents malformed payloads from reaching route handlers.",
   "complexity": 7,
   "estimatedLoc": 180,
   "filesAffected": [
-    "src/server.js",
-    "test/server.test.js"
+    "src/middleware/bodyParser.js",
+    "src/app.js",
+    "test/bodyParser.test.js"
   ],
   "testCases": [
-    "Simulate SIGTERM and verify server stops accepting new connections while existing request completes within the timeout",
-    "Trigger graceful shutdown with a long‑running request and ensure the request is allowed to finish before the process exits"
+    "Parsing a valid JSON payload returns the expected object and populates ctx.body",
+    "Parsing a valid URL‑encoded payload returns the expected object and populates ctx.body",
+    "Sending a payload exceeding the configured size limit results in a 413 response",
+    "Sending malformed JSON returns a 400 response with a clear error message"
   ],
-  "acceptance": "When a termination signal (SIGTERM/SIGINT) is received, the server must stop accepting new connections, wait up to 30 seconds for all in‑flight requests to complete, then close all listeners and exit with code 0. Logs must indicate start and successful completion of shutdown, and if the timeout expires, remaining connections are force‑closed and an error is logged.",
-  "reason": "Ensures zero‑downtime deployments and prevents abrupt connection drops, a critical reliability requirement for production services using yantraverse."
+  "acceptance": "When the middleware is registered, routes receive a parsed `ctx.body` for supported content‑types, oversized requests are rejected with status 413, malformed JSON is rejected with status 400, and no external dependencies are introduced. All new tests pass and existing test suite remains green.",
+  "reason": "Most applications need reliable request body handling; adding a zero‑dependency parser improves developer ergonomics, enhances security (size limits), and aligns yantraverse with production‑grade frameworks."
 }
