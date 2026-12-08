@@ -1,7 +1,7 @@
 {
   "name": "yantravese",
-  "version": "0.0.216-daily.20261207",
-  "description": "Zero‑dependency, type‑safe Node.js framework that delivers Express‑style simplicity with AI‑native edge routing, auto‑generated OpenAPI/GraphQL and serverless‑first performance.",
+  "version": "0.0.217-daily.20261208",
+  "description": "Zero‑dependency, type‑safe Node.js framework that gives you Express‑style simplicity with AI‑native edge routing, auto‑generated OpenAPI/GraphQL, and serverless‑first performance.",
   "main": "index.js",
   "types": "types/index.d.ts",
   "exports": {
@@ -77,7 +77,12 @@
     "zero-code-api",
     "reactive-middleware",
     "edge-ai",
-    "cloud-native"
+    "cloud-native",
+    "copilot-friendly",
+    "wasm-support",
+    "quantum-ready",
+    "aiops",
+    "llm-ops"
   ],
   "author": "",
   "license": "MIT",
