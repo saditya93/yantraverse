@@ -1,5 +1,9 @@
 # Changelog
 
+## [Automated] - 2026-12-08
+### FEATURE
+- Graceful shutdown with signal handling and request draining: Adds support for clean application termination on SIGINT/SIGTERM, allowing in‑flight requests to finish before the server stops. This prevents dropped responses and improves reliability in production environments.
+
 ## [Automated] - 2026-12-07
 ### FEATURE
 - Add Built‑in Body Parser Middleware (JSON & URL‑encoded): Provides automatic parsing of request bodies for JSON and URL‑encoded payloads with configurable size limits and proper error handling. This removes the need for external parsers, simplifies API development, and prevents malformed payloads from reaching route handlers.
