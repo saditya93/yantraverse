@@ -1,5 +1,9 @@
 # Changelog
 
+## [Automated] - 2026-12-09
+### FEATURE
+- Add Structured Request Logging Middleware with Correlation IDs: Introduces a lightweight middleware that generates a unique request ID for each incoming request, logs request start and completion with method, URL, status, duration, and attaches the ID to the request object for downstream use. This improves observability and eases debugging in production environments without adding external dependencies.
+
 ## [Automated] - 2026-12-08
 ### FEATURE
 - Graceful shutdown with signal handling and request draining: Adds support for clean application termination on SIGINT/SIGTERM, allowing in‑flight requests to finish before the server stops. This prevents dropped responses and improves reliability in production environments.
