@@ -1,5 +1,9 @@
 # Changelog
 
+## [Automated] - 2026-12-10
+### FEATURE
+- Add Structured Request Logging Middleware: Introduces a built‑in middleware that logs each incoming request in a structured JSON format (method, url, status, response time, IP, user‑agent). This gives developers immediate insight into traffic patterns and aids debugging without external dependencies.
+
 ## [Automated] - 2026-12-09
 ### FEATURE
 - Add Structured Request Logging Middleware with Correlation IDs: Introduces a lightweight middleware that generates a unique request ID for each incoming request, logs request start and completion with method, URL, status, duration, and attaches the ID to the request object for downstream use. This improves observability and eases debugging in production environments without adding external dependencies.

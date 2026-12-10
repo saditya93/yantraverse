@@ -1,22 +1,20 @@
 {
-  "date": "2026-12-09",
+  "date": "2026-12-10",
   "category": "FEATURE",
-  "title": "Add Structured Request Logging Middleware with Correlation IDs",
-  "description": "Introduces a lightweight middleware that generates a unique request ID for each incoming request, logs request start and completion with method, URL, status, duration, and attaches the ID to the request object for downstream use. This improves observability and eases debugging in production environments without adding external dependencies.",
+  "title": "Add Structured Request Logging Middleware",
+  "description": "Introduces a built‑in middleware that logs each incoming request in a structured JSON format (method, url, status, response time, IP, user‑agent). This gives developers immediate insight into traffic patterns and aids debugging without external dependencies.",
   "complexity": 7,
   "estimatedLoc": 180,
   "filesAffected": [
     "src/middleware/logger.js",
     "src/app.js",
-    "test/middleware/logger.test.js"
+    "test/logger.test.js"
   ],
   "testCases": [
-    "Verify that each request receives a unique `req.id` and that the ID is a valid UUIDv4",
-    "Ensure that a log entry is emitted at request start containing method, URL, and request ID",
-    "Ensure that a log entry is emitted at request end containing method, URL, status, duration, and request ID",
-    "Confirm that disabling the logger via configuration suppresses all logging output",
-    "Check that the middleware does not alter the response payload or status code"
+    "Logs a GET request with correct method, url, status, and response time fields",
+    "Handles errors gracefully and still logs the request with error status",
+    "Respects a user‑provided logger instance (e.g., Winston) or defaults to console"
   ],
-  "acceptance": "The middleware adds a `req.id` property with a UUIDv4, logs start and end messages with correct details, respects the `logger.enabled` config flag, and passes through requests unchanged. All test cases pass and existing test suite remains green.",
-  "reason": "Production systems need reliable request tracing and performance metrics. Adding structured logging with correlation IDs provides immediate value for debugging, monitoring, and integrating with log aggregation tools, aligning with the framework's goal of being a production-ready, zero‑dependency solution."
+  "acceptance": "When the middleware is registered, every request results in a single JSON line printed to the console (or provided logger). The log contains all required fields, does not affect response timing, and errors in logging do not crash the app.",
+  "reason": "Production systems need observability. Providing a zero‑dependency, structured logger out‑of‑the‑box eliminates the common need to add third‑party logging libraries, improves monitoring, and aligns with the framework’s lightweight philosophy."
 }
