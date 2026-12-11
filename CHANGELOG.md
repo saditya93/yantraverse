@@ -1,5 +1,9 @@
 # Changelog
 
+## [Automated] - 2026-12-11
+### FEATURE
+- Add configurable request/response logging middleware: Provides built‑in structured logging for every incoming request and outgoing response, with configurable log levels (debug, info, warn, error) and optional file output. Improves observability and aids debugging in production without adding external dependencies.
+
 ## [Automated] - 2026-12-10
 ### FEATURE
 - Add Structured Request Logging Middleware: Introduces a built‑in middleware that logs each incoming request in a structured JSON format (method, url, status, response time, IP, user‑agent). This gives developers immediate insight into traffic patterns and aids debugging without external dependencies.

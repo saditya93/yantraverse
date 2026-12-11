@@ -1,8 +1,8 @@
 {
-  "date": "2026-12-10",
+  "date": "2026-12-11",
   "category": "FEATURE",
-  "title": "Add Structured Request Logging Middleware",
-  "description": "Introduces a built‑in middleware that logs each incoming request in a structured JSON format (method, url, status, response time, IP, user‑agent). This gives developers immediate insight into traffic patterns and aids debugging without external dependencies.",
+  "title": "Add configurable request/response logging middleware",
+  "description": "Provides built‑in structured logging for every incoming request and outgoing response, with configurable log levels (debug, info, warn, error) and optional file output. Improves observability and aids debugging in production without adding external dependencies.",
   "complexity": 7,
   "estimatedLoc": 180,
   "filesAffected": [
@@ -11,10 +11,10 @@
     "test/logger.test.js"
   ],
   "testCases": [
-    "Logs a GET request with correct method, url, status, and response time fields",
-    "Handles errors gracefully and still logs the request with error status",
-    "Respects a user‑provided logger instance (e.g., Winston) or defaults to console"
+    "Logs request details at the configured level and format when a request is received",
+    "Writes logs to a file when file output is enabled and rotates daily",
+    "Does not interfere with existing middleware chain or alter response payload"
   ],
-  "acceptance": "When the middleware is registered, every request results in a single JSON line printed to the console (or provided logger). The log contains all required fields, does not affect response timing, and errors in logging do not crash the app.",
-  "reason": "Production systems need observability. Providing a zero‑dependency, structured logger out‑of‑the‑box eliminates the common need to add third‑party logging libraries, improves monitoring, and aligns with the framework’s lightweight philosophy."
+  "acceptance": "When the logger middleware is added to the app, logs appear in the console (or file) with timestamp, method, URL, status code and response time, respecting the set log level; the server continues to handle requests correctly and all existing tests remain passing.",
+  "reason": "Observability is critical for production systems; adding a zero‑dependency, configurable logger gives developers immediate insight into traffic and errors, reducing time‑to‑detect issues and aligning with the framework’s goal of being production‑ready out of the box."
 }
