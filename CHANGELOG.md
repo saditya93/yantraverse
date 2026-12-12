@@ -1,5 +1,9 @@
 # Changelog
 
+## [Automated] - 2026-12-12
+### FEATURE
+- Add Structured Request Logging Middleware with Correlation IDs: Introduce a lightweight, zero‑dependency middleware that generates a unique request ID, attaches it to the response headers, and logs structured request/response data (method, path, status, duration, IP). This improves observability, aids debugging, and enables correlation across services without impacting performance.
+
 ## [Automated] - 2026-12-11
 ### FEATURE
 - Add configurable request/response logging middleware: Provides built‑in structured logging for every incoming request and outgoing response, with configurable log levels (debug, info, warn, error) and optional file output. Improves observability and aids debugging in production without adding external dependencies.
