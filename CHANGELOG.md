@@ -1,5 +1,9 @@
 # Changelog
 
+## [Automated] - 2026-12-13
+### FEATURE
+- Graceful shutdown with in‑flight request handling: Adds support for clean termination of the yantraverse server on process signals (SIGTERM, SIGINT). The feature stops accepting new connections, waits for ongoing requests to finish, then releases resources and exits, preventing dropped requests and ensuring data integrity.
+
 ## [Automated] - 2026-12-12
 ### FEATURE
 - Add Structured Request Logging Middleware with Correlation IDs: Introduce a lightweight, zero‑dependency middleware that generates a unique request ID, attaches it to the response headers, and logs structured request/response data (method, path, status, duration, IP). This improves observability, aids debugging, and enables correlation across services without impacting performance.

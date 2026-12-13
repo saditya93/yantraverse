@@ -1,21 +1,20 @@
 {
-  "date": "2026-12-12",
+  "date": "2026-12-13",
   "category": "FEATURE",
-  "title": "Add Structured Request Logging Middleware with Correlation IDs",
-  "description": "Introduce a lightweight, zero‑dependency middleware that generates a unique request ID, attaches it to the response headers, and logs structured request/response data (method, path, status, duration, IP). This improves observability, aids debugging, and enables correlation across services without impacting performance.",
+  "title": "Graceful shutdown with in‑flight request handling",
+  "description": "Adds support for clean termination of the yantraverse server on process signals (SIGTERM, SIGINT). The feature stops accepting new connections, waits for ongoing requests to finish, then releases resources and exits, preventing dropped requests and ensuring data integrity.",
   "complexity": 7,
   "estimatedLoc": 180,
   "filesAffected": [
-    "src/middleware/logger.js",
-    "src/app.js",
-    "test/logger.test.js"
+    "src/server.js",
+    "src/shutdown.js",
+    "test/shutdown.test.js"
   ],
   "testCases": [
-    "Middleware adds an `X-Request-Id` header to every response",
-    "Logger outputs JSON with method, url, status, duration, ip, and requestId",
-    "Subsequent middleware can read `req.requestId` for correlation",
-    "When an error occurs, logger still records the requestId and error details"
+    "Signal handling test: send SIGTERM to a running server, verify it stops accepting new connections and returns 503 for new requests",
+    "In‑flight request test: initiate a long‑running request, trigger shutdown, ensure the request completes before the process exits",
+    "Resource cleanup test: after shutdown, confirm that open file descriptors and timers are cleared"
   ],
-  "acceptance": "All tests pass; the logger middleware is automatically applied in the framework’s default stack, adds the header, writes a correctly formatted JSON line to stdout for each request, and never throws or blocks request processing.",
-  "reason": "Observability is a critical production need; adding structured logging with correlation IDs provides immediate value for debugging and monitoring while keeping the framework lightweight and dependency‑free."
+  "acceptance": "When the process receives SIGTERM or SIGINT, the server must immediately reject new incoming requests with a 503 response, allow all active requests to finish, close all listeners, log a shutdown message, and exit with code 0 only after all in‑flight requests have completed.",
+  "reason": "Production deployments need reliable termination to avoid data loss and corrupted state during restarts or scaling events. Implementing graceful shutdown improves uptime, aligns with best‑practice DevOps workflows, and enhances overall stability of yantraverse."
 }
