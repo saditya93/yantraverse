@@ -1,20 +1,19 @@
 {
-  "date": "2026-12-13",
+  "date": "2026-12-14",
   "category": "FEATURE",
-  "title": "Graceful shutdown with in‑flight request handling",
-  "description": "Adds support for clean termination of the yantraverse server on process signals (SIGTERM, SIGINT). The feature stops accepting new connections, waits for ongoing requests to finish, then releases resources and exits, preventing dropped requests and ensuring data integrity.",
+  "title": "Add Built‑in Request Timeout Middleware",
+  "description": "Introduce a configurable request timeout middleware that aborts long‑running requests and returns a 504 response. This prevents resource exhaustion, improves reliability under load, and gives developers a simple way to enforce SLA limits.",
   "complexity": 7,
   "estimatedLoc": 180,
   "filesAffected": [
-    "src/server.js",
-    "src/shutdown.js",
-    "test/shutdown.test.js"
+    "src/middleware/timeout.js",
+    "src/app.js",
+    "test/timeout.middleware.test.js"
   ],
   "testCases": [
-    "Signal handling test: send SIGTERM to a running server, verify it stops accepting new connections and returns 503 for new requests",
-    "In‑flight request test: initiate a long‑running request, trigger shutdown, ensure the request completes before the process exits",
-    "Resource cleanup test: after shutdown, confirm that open file descriptors and timers are cleared"
+    "Should abort a request that exceeds the configured timeout and respond with status 504",
+    "Should allow a request that finishes before the timeout to proceed normally"
   ],
-  "acceptance": "When the process receives SIGTERM or SIGINT, the server must immediately reject new incoming requests with a 503 response, allow all active requests to finish, close all listeners, log a shutdown message, and exit with code 0 only after all in‑flight requests have completed.",
-  "reason": "Production deployments need reliable termination to avoid data loss and corrupted state during restarts or scaling events. Implementing graceful shutdown improves uptime, aligns with best‑practice DevOps workflows, and enhances overall stability of yantraverse."
+  "acceptance": "When the middleware is registered with a timeout of N milliseconds, any request taking longer than N ms is terminated and a JSON response { error: \"Request Timeout\" } with HTTP 504 is sent; all other requests behave unchanged and no memory leaks occur.",
+  "reason": "Long‑running or hanging requests can tie up the event loop and cause denial‑of‑service conditions. Providing a native timeout mechanism eliminates the need for external packages, aligns with the framework's zero‑dependency goal, and enhances production stability."
 }

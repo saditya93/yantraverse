@@ -1,5 +1,9 @@
 # Changelog
 
+## [Automated] - 2026-12-14
+### FEATURE
+- Add Built‑in Request Timeout Middleware: Introduce a configurable request timeout middleware that aborts long‑running requests and returns a 504 response. This prevents resource exhaustion, improves reliability under load, and gives developers a simple way to enforce SLA limits.
+
 ## [Automated] - 2026-12-13
 ### FEATURE
 - Graceful shutdown with in‑flight request handling: Adds support for clean termination of the yantraverse server on process signals (SIGTERM, SIGINT). The feature stops accepting new connections, waits for ongoing requests to finish, then releases resources and exits, preventing dropped requests and ensuring data integrity.
