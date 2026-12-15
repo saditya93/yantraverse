@@ -1,19 +1,19 @@
 {
-  "date": "2026-12-14",
+  "date": "2026-12-15",
   "category": "FEATURE",
-  "title": "Add Built‑in Request Timeout Middleware",
-  "description": "Introduce a configurable request timeout middleware that aborts long‑running requests and returns a 504 response. This prevents resource exhaustion, improves reliability under load, and gives developers a simple way to enforce SLA limits.",
+  "title": "Graceful Shutdown with Signal Handling",
+  "description": "Adds built‑in support for graceful shutdown on SIGINT, SIGTERM and uncaught exceptions. The server stops accepting new connections, waits for ongoing requests to finish, then exits cleanly, preventing data loss and improving reliability in production environments.",
   "complexity": 7,
   "estimatedLoc": 180,
   "filesAffected": [
-    "src/middleware/timeout.js",
-    "src/app.js",
-    "test/timeout.middleware.test.js"
+    "src/server.js",
+    "src/gracefulShutdown.js",
+    "test/gracefulShutdown.test.js"
   ],
   "testCases": [
-    "Should abort a request that exceeds the configured timeout and respond with status 504",
-    "Should allow a request that finishes before the timeout to proceed normally"
+    "Simulate SIGTERM and verify server stops accepting new requests while completing in‑flight requests before process exit",
+    "Trigger an uncaught exception and ensure the shutdown sequence runs, logs the error, and exits with a non‑zero code"
   ],
-  "acceptance": "When the middleware is registered with a timeout of N milliseconds, any request taking longer than N ms is terminated and a JSON response { error: \"Request Timeout\" } with HTTP 504 is sent; all other requests behave unchanged and no memory leaks occur.",
-  "reason": "Long‑running or hanging requests can tie up the event loop and cause denial‑of‑service conditions. Providing a native timeout mechanism eliminates the need for external packages, aligns with the framework's zero‑dependency goal, and enhances production stability."
+  "acceptance": "When the process receives SIGINT/SIGTERM or an uncaught exception, the framework logs the event, stops listening, waits up to 10 seconds for active requests to finish, then exits with the appropriate exit code. No new connections are accepted during shutdown, and all resources are released.",
+  "reason": "Production deployments need reliable termination to avoid abrupt disconnections and potential data corruption. Implementing graceful shutdown directly in yantraverse removes the need for external wrappers and aligns with the framework's zero‑dependency, stability‑focused roadmap."
 }

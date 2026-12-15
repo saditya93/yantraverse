@@ -1,5 +1,9 @@
 # Changelog
 
+## [Automated] - 2026-12-15
+### FEATURE
+- Graceful Shutdown with Signal Handling: Adds built‑in support for graceful shutdown on SIGINT, SIGTERM and uncaught exceptions. The server stops accepting new connections, waits for ongoing requests to finish, then exits cleanly, preventing data loss and improving reliability in production environments.
+
 ## [Automated] - 2026-12-14
 ### FEATURE
 - Add Built‑in Request Timeout Middleware: Introduce a configurable request timeout middleware that aborts long‑running requests and returns a 504 response. This prevents resource exhaustion, improves reliability under load, and gives developers a simple way to enforce SLA limits.
