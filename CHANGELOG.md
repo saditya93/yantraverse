@@ -1,5 +1,9 @@
 # Changelog
 
+## [Automated] - 2026-12-16
+### FEATURE
+- Add Built‑in Request Body Parser with Size Limits: Introduce a zero‑dependency body parser that automatically parses JSON and URL‑encoded payloads, enforces configurable size limits, and returns proper HTTP errors for unsupported content types. This removes the need for external middleware, improving security and developer ergonomics.
+
 ## [Automated] - 2026-12-15
 ### FEATURE
 - Graceful Shutdown with Signal Handling: Adds built‑in support for graceful shutdown on SIGINT, SIGTERM and uncaught exceptions. The server stops accepting new connections, waits for ongoing requests to finish, then exits cleanly, preventing data loss and improving reliability in production environments.

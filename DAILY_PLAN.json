@@ -1,19 +1,21 @@
 {
-  "date": "2026-12-15",
+  "date": "2026-12-16",
   "category": "FEATURE",
-  "title": "Graceful Shutdown with Signal Handling",
-  "description": "Adds built‑in support for graceful shutdown on SIGINT, SIGTERM and uncaught exceptions. The server stops accepting new connections, waits for ongoing requests to finish, then exits cleanly, preventing data loss and improving reliability in production environments.",
+  "title": "Add Built‑in Request Body Parser with Size Limits",
+  "description": "Introduce a zero‑dependency body parser that automatically parses JSON and URL‑encoded payloads, enforces configurable size limits, and returns proper HTTP errors for unsupported content types. This removes the need for external middleware, improving security and developer ergonomics.",
   "complexity": 7,
   "estimatedLoc": 180,
   "filesAffected": [
-    "src/server.js",
-    "src/gracefulShutdown.js",
-    "test/gracefulShutdown.test.js"
+    "src/bodyParser.js",
+    "src/app.js",
+    "test/bodyParser.test.js"
   ],
   "testCases": [
-    "Simulate SIGTERM and verify server stops accepting new requests while completing in‑flight requests before process exit",
-    "Trigger an uncaught exception and ensure the shutdown sequence runs, logs the error, and exits with a non‑zero code"
+    "Parse a valid JSON payload under the size limit and verify ctx.body contains the object",
+    "Parse a valid URL‑encoded payload under the size limit and verify ctx.body contains the key/value map",
+    "Send a payload exceeding the configured size limit and expect a 413 Payload Too Large error",
+    "Send a request with an unsupported Content‑Type and expect a 415 Unsupported Media Type error"
   ],
-  "acceptance": "When the process receives SIGINT/SIGTERM or an uncaught exception, the framework logs the event, stops listening, waits up to 10 seconds for active requests to finish, then exits with the appropriate exit code. No new connections are accepted during shutdown, and all resources are released.",
-  "reason": "Production deployments need reliable termination to avoid abrupt disconnections and potential data corruption. Implementing graceful shutdown directly in yantraverse removes the need for external wrappers and aligns with the framework's zero‑dependency, stability‑focused roadmap."
+  "acceptance": "The framework correctly populates ctx.body for supported content types within size limits, returns 413 for oversized bodies, returns 415 for unsupported types, and logs the error without crashing the server.",
+  "reason": "Most applications need request body handling; relying on third‑party middleware contradicts yantraverse's zero‑dependency promise and introduces security risks. Providing a built‑in, configurable parser delivers immediate value, reduces setup friction, and aligns with the framework’s stability focus."
 }
