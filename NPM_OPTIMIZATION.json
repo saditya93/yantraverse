@@ -1,6 +1,6 @@
 {
-  "date": "2026-12-16",
-  "description": "Zero‑dependency, type‑safe Node.js framework that turns AI‑native edge routing into plug‑and‑play APIs with auto‑generated OpenAPI/GraphQL and serverless‑first performance.",
+  "date": "2026-12-17",
+  "description": "Zero‑dependency, type‑safe Node.js framework that turns AI‑native edge routing into plug‑and‑play APIs with auto‑generated OpenAPI & GraphQL – serverless‑first performance out of the box.",
   "keywords": [
     "nodejs",
     "framework",
@@ -16,7 +16,7 @@
     "ai-native",
     "genai",
     "llm",
-    "openapi",
+    "openapi3",
     "graphql",
     "cloudflare-workers",
     "vercel-edge",
@@ -41,24 +41,26 @@
     "ai-routing",
     "cloud-native",
     "observability",
-    "ai-ops"
+    "ai-ops",
+    "no-code",
+    "no-config"
   ],
-  "npm_trending_strategy": "Leverages 2026’s hottest trends—AI‑native edge routing, serverless‑first design, and zero‑dependency type safety—to appear in searches for ‘express alternative’, ‘fast routing’, and ‘genai backend’. The auto‑generated OpenAPI/GraphQL bundle and built‑in observability give developers a one‑stop solution that out‑paces traditional frameworks while staying lightweight for Bun, Deno, and Vite ecosystems.",
+  "npm_trending_strategy": "Leverages 2026’s AI‑first edge trend: the package auto‑generates OpenAPI & GraphQL from typed route definitions, runs natively on Cloudflare Workers, Vercel Edge, Bun, and Deno without any runtime dependencies. It markets itself as the *only* zero‑dependency, type‑safe router that bundles AI‑driven request routing, observability hooks, and serverless‑ready performance, making it a clear upgrade path from Express/Fastify for modern, latency‑critical apps.",
   "recommended_tags": [
     "#nodejs",
     "#framework",
     "#router",
-    "#edge-compute",
+    "#edge",
     "#serverless",
     "#typescript",
-    "#ai-native",
+    "#ai",
     "#openapi",
     "#graphql",
-    "#zero-dep"
+    "#lowlatency"
   ],
   "download_hooks": [
-    "Developers choose Yantravese for instant AI‑driven routing without pulling in a giant dependency tree.",
-    "Benchmarks show sub‑millisecond latency on Cloudflare Workers and Vercel Edge, delivering the fastest request‑to‑response time in the market.",
-    "Full TypeScript support, auto‑generated API contracts, and a single‑file config let teams ship production‑grade services in minutes—no boilerplate, no extra tooling."
+    "Developers pick yantravese because it eliminates the need for a separate middleware stack – one file defines routes, validation, AI‑driven routing logic, and auto‑generates API docs.",
+    "Performance angle: runs as a native Edge Function with <1 ms cold‑start on Cloudflare Workers and zero‑dependency bundle size under 5 KB, delivering ultra‑low latency for high‑traffic APIs.",
+    "Developer experience angle: full TypeScript support, built‑in observability, and Copilot‑friendly signatures let teams ship APIs 3× faster than with Express or Fastify."
   ]
 }

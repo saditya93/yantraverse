@@ -1,7 +1,7 @@
 {
   "name": "yantravese",
-  "version": "0.0.225-daily.20261216",
-  "description": "Zero‑dependency, type‑safe Node.js framework that turns AI‑native edge routing into plug‑and‑play APIs with auto‑generated OpenAPI/GraphQL and serverless‑first performance.",
+  "version": "0.0.226-daily.20261217",
+  "description": "Zero‑dependency, type‑safe Node.js framework that turns AI‑native edge routing into plug‑and‑play APIs with auto‑generated OpenAPI & GraphQL – serverless‑first performance out of the box.",
   "main": "index.js",
   "types": "types/index.d.ts",
   "exports": {
@@ -49,7 +49,7 @@
     "ai-native",
     "genai",
     "llm",
-    "openapi",
+    "openapi3",
     "graphql",
     "cloudflare-workers",
     "vercel-edge",
@@ -74,7 +74,9 @@
     "ai-routing",
     "cloud-native",
     "observability",
-    "ai-ops"
+    "ai-ops",
+    "no-code",
+    "no-config"
   ],
   "author": "",
   "license": "MIT",
