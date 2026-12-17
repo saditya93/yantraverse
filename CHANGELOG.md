@@ -1,5 +1,9 @@
 # Changelog
 
+## [Automated] - 2026-12-17
+### FEATURE
+- Implement graceful shutdown with signal handling: Adds support for SIGINT/SIGTERM to close the HTTP server gracefully, stop accepting new requests, and allow in‑flight requests to finish before exiting. This improves reliability during deployments and reduces the risk of dropped connections in production.
+
 ## [Automated] - 2026-12-16
 ### FEATURE
 - Add Built‑in Request Body Parser with Size Limits: Introduce a zero‑dependency body parser that automatically parses JSON and URL‑encoded payloads, enforces configurable size limits, and returns proper HTTP errors for unsupported content types. This removes the need for external middleware, improving security and developer ergonomics.

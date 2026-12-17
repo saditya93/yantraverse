@@ -1,21 +1,18 @@
 {
-  "date": "2026-12-16",
+  "date": "2026-12-17",
   "category": "FEATURE",
-  "title": "Add Built‑in Request Body Parser with Size Limits",
-  "description": "Introduce a zero‑dependency body parser that automatically parses JSON and URL‑encoded payloads, enforces configurable size limits, and returns proper HTTP errors for unsupported content types. This removes the need for external middleware, improving security and developer ergonomics.",
+  "title": "Implement graceful shutdown with signal handling",
+  "description": "Adds support for SIGINT/SIGTERM to close the HTTP server gracefully, stop accepting new requests, and allow in‑flight requests to finish before exiting. This improves reliability during deployments and reduces the risk of dropped connections in production.",
   "complexity": 7,
   "estimatedLoc": 180,
   "filesAffected": [
-    "src/bodyParser.js",
-    "src/app.js",
-    "test/bodyParser.test.js"
+    "src/server.js",
+    "test/server.test.js"
   ],
   "testCases": [
-    "Parse a valid JSON payload under the size limit and verify ctx.body contains the object",
-    "Parse a valid URL‑encoded payload under the size limit and verify ctx.body contains the key/value map",
-    "Send a payload exceeding the configured size limit and expect a 413 Payload Too Large error",
-    "Send a request with an unsupported Content‑Type and expect a 415 Unsupported Media Type error"
+    "Simulate SIGTERM while a request is pending and verify the server stops accepting new connections but completes the pending request before exit",
+    "Verify that after receiving SIGINT the process exits with code 0 and all resources (e.g., timers, database pools) are cleaned up"
   ],
-  "acceptance": "The framework correctly populates ctx.body for supported content types within size limits, returns 413 for oversized bodies, returns 415 for unsupported types, and logs the error without crashing the server.",
-  "reason": "Most applications need request body handling; relying on third‑party middleware contradicts yantraverse's zero‑dependency promise and introduces security risks. Providing a built‑in, configurable parser delivers immediate value, reduces setup friction, and aligns with the framework’s stability focus."
+  "acceptance": "When the process receives SIGINT or SIGTERM, the server stops accepting new connections, waits for all active requests to finish (with a configurable timeout), then closes all resources and exits with status 0. If the timeout expires, the process force‑exits with status 1.",
+  "reason": "Ensures production deployments can be performed safely without interrupting active users, a common requirement for any robust web framework."
 }
