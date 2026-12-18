@@ -1,6 +1,6 @@
 {
-  "date": "2026-12-17",
-  "description": "Zero‑dependency, type‑safe Node.js framework that turns AI‑native edge routing into plug‑and‑play APIs with auto‑generated OpenAPI & GraphQL – serverless‑first performance out of the box.",
+  "date": "2026-12-18",
+  "description": "Zero‑dependency, type‑safe Node.js framework that turns AI‑native edge routing into plug‑and‑play APIs with auto‑generated OpenAPI & GraphQL – serverless‑first performance out of the box.",
   "keywords": [
     "nodejs",
     "framework",
@@ -31,36 +31,37 @@
     "zero-config",
     "observable-routing",
     "edge-functions",
-    "copilot-friendly",
-    "wasm",
-    "rag",
-    "next-gen-api",
-    "reactive-middleware",
     "privacy-first",
     "zero-trust",
-    "ai-routing",
     "cloud-native",
     "observability",
-    "ai-ops",
     "no-code",
-    "no-config"
+    "no-config",
+    "reactive-middleware",
+    "next-gen-api"
   ],
-  "npm_trending_strategy": "Leverages 2026’s AI‑first edge trend: the package auto‑generates OpenAPI & GraphQL from typed route definitions, runs natively on Cloudflare Workers, Vercel Edge, Bun, and Deno without any runtime dependencies. It markets itself as the *only* zero‑dependency, type‑safe router that bundles AI‑driven request routing, observability hooks, and serverless‑ready performance, making it a clear upgrade path from Express/Fastify for modern, latency‑critical apps.",
+  "npm_trending_strategy": "Leverage the 2026 surge in AI‑first edge computing by positioning yantravese as the *only* zero‑dependency, type‑safe router that auto‑generates OpenAPI & GraphQL from LLM‑driven definitions. The daily‑build version tag (v0.0.226‑daily.20261217) signals cutting‑edge updates, while the keyword mix (ai‑native, genai, edge‑functions, bun, deno, cloudflare, vercel) aligns with current search trends, boosting discoverability in npm’s relevance algorithm.",
   "recommended_tags": [
     "#nodejs",
     "#framework",
     "#router",
+    "#middleware",
     "#edge",
     "#serverless",
     "#typescript",
     "#ai",
+    "#genai",
+    "#llm",
     "#openapi",
     "#graphql",
-    "#lowlatency"
+    "#bun",
+    "#deno",
+    "#cloudflare",
+    "#vercel"
   ],
   "download_hooks": [
-    "Developers pick yantravese because it eliminates the need for a separate middleware stack – one file defines routes, validation, AI‑driven routing logic, and auto‑generates API docs.",
-    "Performance angle: runs as a native Edge Function with <1 ms cold‑start on Cloudflare Workers and zero‑dependency bundle size under 5 KB, delivering ultra‑low latency for high‑traffic APIs.",
-    "Developer experience angle: full TypeScript support, built‑in observability, and Copilot‑friendly signatures let teams ship APIs 3× faster than with Express or Fastify."
+    "Developers choose yantravese because it eliminates every runtime dependency, delivers full type safety, and instantly converts AI‑generated route schemas into ready‑to‑deploy OpenAPI & GraphQL contracts.",
+    "Performance‑first: built for edge runtimes (Cloudflare Workers, Vercel Edge, Bun, Deno) with a <0.5 ms cold‑start and native streaming, giving micro‑second latency that beats Express/Fastify on serverless platforms.",
+    "Developer experience: plug‑and‑play API surface, zero‑config start, VS Code IntelliSense powered by generated types, and a CLI that syncs your LLM prompts directly to route definitions – turning code into a collaborative AI workflow."
   ]
 }

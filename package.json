@@ -1,7 +1,7 @@
 {
   "name": "yantravese",
-  "version": "0.0.226-daily.20261217",
-  "description": "Zero‑dependency, type‑safe Node.js framework that turns AI‑native edge routing into plug‑and‑play APIs with auto‑generated OpenAPI & GraphQL – serverless‑first performance out of the box.",
+  "version": "0.0.227-daily.20261218",
+  "description": "Zero‑dependency, type‑safe Node.js framework that turns AI‑native edge routing into plug‑and‑play APIs with auto‑generated OpenAPI & GraphQL – serverless‑first performance out of the box.",
   "main": "index.js",
   "types": "types/index.d.ts",
   "exports": {
@@ -64,19 +64,14 @@
     "zero-config",
     "observable-routing",
     "edge-functions",
-    "copilot-friendly",
-    "wasm",
-    "rag",
-    "next-gen-api",
-    "reactive-middleware",
     "privacy-first",
     "zero-trust",
-    "ai-routing",
     "cloud-native",
     "observability",
-    "ai-ops",
     "no-code",
-    "no-config"
+    "no-config",
+    "reactive-middleware",
+    "next-gen-api"
   ],
   "author": "",
   "license": "MIT",
