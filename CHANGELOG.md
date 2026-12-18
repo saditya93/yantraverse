@@ -1,5 +1,9 @@
 # Changelog
 
+## [Automated] - 2026-12-18
+### FEATURE
+- Add Declarative Request Body Validation Middleware: Provides a built‑in, schema‑based validation layer for incoming JSON bodies, preventing malformed data from reaching route handlers. This improves security, reduces boilerplate validation code, and yields consistent error responses across the app.
+
 ## [Automated] - 2026-12-17
 ### FEATURE
 - Implement graceful shutdown with signal handling: Adds support for SIGINT/SIGTERM to close the HTTP server gracefully, stop accepting new requests, and allow in‑flight requests to finish before exiting. This improves reliability during deployments and reduces the risk of dropped connections in production.
