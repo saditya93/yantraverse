@@ -1,5 +1,9 @@
 # Changelog
 
+## [Automated] - 2026-12-19
+### FEATURE
+- Add JSON Schema Request Validation Middleware: Introduce a built‑in middleware that validates incoming request bodies against JSON Schemas defined per route. This prevents malformed data from reaching handlers, reduces boilerplate validation code, and improves security and reliability of APIs.
+
 ## [Automated] - 2026-12-18
 ### FEATURE
 - Add Declarative Request Body Validation Middleware: Provides a built‑in, schema‑based validation layer for incoming JSON bodies, preventing malformed data from reaching route handlers. This improves security, reduces boilerplate validation code, and yields consistent error responses across the app.

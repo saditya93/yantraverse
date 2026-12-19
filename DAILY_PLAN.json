@@ -1,21 +1,21 @@
 {
-  "date": "2026-12-18",
+  "date": "2026-12-19",
   "category": "FEATURE",
-  "title": "Add Declarative Request Body Validation Middleware",
-  "description": "Provides a built‑in, schema‑based validation layer for incoming JSON bodies, preventing malformed data from reaching route handlers. This improves security, reduces boilerplate validation code, and yields consistent error responses across the app.",
+  "title": "Add JSON Schema Request Validation Middleware",
+  "description": "Introduce a built‑in middleware that validates incoming request bodies against JSON Schemas defined per route. This prevents malformed data from reaching handlers, reduces boilerplate validation code, and improves security and reliability of APIs.",
   "complexity": 7,
   "estimatedLoc": 180,
   "filesAffected": [
-    "src/middleware/validation.js",
-    "src/utils/schemaParser.js",
-    "test/validation.middleware.test.js"
+    "src/validation.js",
+    "src/middleware.js",
+    "test/validation.test.js"
   ],
   "testCases": [
-    "Validate that a request with a valid payload passes through to the handler unchanged",
-    "Validate that a request missing required fields returns a 400 response with a descriptive error object",
-    "Validate that extra unknown fields are stripped when the schema is set to strict mode",
-    "Validate that custom error formatter can be injected via options"
+    "Valid request body matching schema passes through to the handler",
+    "Invalid request body returns 400 with a detailed validation error payload",
+    "Missing schema for a route falls back to a no‑op (no validation)",
+    "Schema objects are cached to avoid re‑parsing on each request"
   ],
-  "acceptance": "All new tests pass (100% coverage for validation middleware). Existing test suite remains green. Middleware can be added to a route via app.use(validate(schema)) and returns a 400 error with a JSON body {error:'Invalid request',details:[...]} for any schema violation. Documentation updated with usage examples and changelog entry.",
-  "reason": "Current framework lacks a standardized way to enforce request payload integrity, leading to repetitive validation code and potential security gaps. Introducing declarative validation boosts developer productivity, reduces runtime errors, and aligns yantraverse with modern API best practices."
+  "acceptance": "When a route registers a schema via `app.validate(schema)`, any request to that route with a non‑conforming body receives a 400 response containing an array of error messages; compliant requests proceed unchanged. Middleware integrates with existing error handling and logs validation failures at ‘warn’ level. All new tests pass and existing test suite remains green.",
+  "reason": "Current yantraverse apps must implement manual validation, leading to duplicated code and runtime errors. Providing first‑class validation accelerates development, hardens APIs against bad input, and aligns the framework with modern best practices without adding external dependencies."
 }
