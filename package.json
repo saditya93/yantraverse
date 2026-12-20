@@ -1,7 +1,7 @@
 {
   "name": "yantravese",
-  "version": "0.0.228-daily.20261219",
-  "description": "Ultra-fast, zero-dependency Node.js framework. Lightning routing, middleware, security.",
+  "version": "0.0.229-daily.20261220",
+  "description": "Yantravese – a zero‑dependency, ultra‑fast Node.js framework that delivers Express‑like simplicity with built‑in edge‑ready routing, async‑first middleware, and native security.",
   "main": "index.js",
   "types": "types/index.d.ts",
   "exports": {
@@ -41,7 +41,16 @@
     "middleware",
     "express-alternative",
     "fast",
-    "zero-dependencies"
+    "zero-dependencies",
+    "edge-compute",
+    "serverless",
+    "microservices",
+    "observability",
+    "type-safe",
+    "async",
+    "ai-ready",
+    "webassembly",
+    "deno-compat"
   ],
   "author": "",
   "license": "MIT",
