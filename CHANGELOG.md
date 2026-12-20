@@ -1,5 +1,9 @@
 # Changelog
 
+## [Automated] - 2026-12-20
+### FEATURE
+- Add Built‑in Request Validation Middleware: Provides a declarative way to validate request bodies, query strings and params using JSON Schema. The middleware returns a 400 response with detailed errors, reducing boilerplate validation code and improving API reliability.
+
 ## [Automated] - 2026-12-19
 ### FEATURE
 - Add JSON Schema Request Validation Middleware: Introduce a built‑in middleware that validates incoming request bodies against JSON Schemas defined per route. This prevents malformed data from reaching handlers, reduces boilerplate validation code, and improves security and reliability of APIs.

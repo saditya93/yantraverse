@@ -1,21 +1,20 @@
 {
-  "date": "2026-12-19",
+  "date": "2026-12-20",
   "category": "FEATURE",
-  "title": "Add JSON Schema Request Validation Middleware",
-  "description": "Introduce a built‑in middleware that validates incoming request bodies against JSON Schemas defined per route. This prevents malformed data from reaching handlers, reduces boilerplate validation code, and improves security and reliability of APIs.",
+  "title": "Add Built‑in Request Validation Middleware",
+  "description": "Provides a declarative way to validate request bodies, query strings and params using JSON Schema. The middleware returns a 400 response with detailed errors, reducing boilerplate validation code and improving API reliability.",
   "complexity": 7,
   "estimatedLoc": 180,
   "filesAffected": [
-    "src/validation.js",
-    "src/middleware.js",
+    "src/middleware/validation.js",
     "test/validation.test.js"
   ],
   "testCases": [
-    "Valid request body matching schema passes through to the handler",
-    "Invalid request body returns 400 with a detailed validation error payload",
-    "Missing schema for a route falls back to a no‑op (no validation)",
-    "Schema objects are cached to avoid re‑parsing on each request"
+    "Valid request body passes and next() is called",
+    "Invalid request body returns 400 with a JSON error list",
+    "Validation of query parameters works as expected",
+    "Custom error formatter can be supplied and is used in the response"
   ],
-  "acceptance": "When a route registers a schema via `app.validate(schema)`, any request to that route with a non‑conforming body receives a 400 response containing an array of error messages; compliant requests proceed unchanged. Middleware integrates with existing error handling and logs validation failures at ‘warn’ level. All new tests pass and existing test suite remains green.",
-  "reason": "Current yantraverse apps must implement manual validation, leading to duplicated code and runtime errors. Providing first‑class validation accelerates development, hardens APIs against bad input, and aligns the framework with modern best practices without adding external dependencies."
+  "acceptance": "When the validation middleware is attached to a route, requests that conform to the supplied schema are processed normally; non‑conforming requests receive a 400 response containing an array of error messages. The middleware must be usable for body, query and params, support custom error formatters, and not interfere with existing middleware order.",
+  "reason": "Many applications spend significant time writing repetitive validation logic, which is error‑prone and slows development. A first‑class, zero‑dependency validator aligns with yantraverse's lightweight philosophy while delivering production‑grade input safety."
 }
