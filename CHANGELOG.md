@@ -1,5 +1,9 @@
 # Changelog
 
+## [Automated] - 2026-12-21
+### FEATURE
+- Add Structured Request Logging with Correlation IDs: Implement a lightweight, zero‑dependency logger that injects a unique correlation ID into each request and logs key request/response data in JSON format. This improves observability, aids debugging, and enables tracing across distributed services.
+
 ## [Automated] - 2026-12-20
 ### FEATURE
 - Add Built‑in Request Validation Middleware: Provides a declarative way to validate request bodies, query strings and params using JSON Schema. The middleware returns a 400 response with detailed errors, reducing boilerplate validation code and improving API reliability.
