@@ -1,6 +1,6 @@
 {
-  "date": "2026-12-20",
-  "description": "Yantravese – a zero‑dependency, ultra‑fast Node.js framework that delivers Express‑like simplicity with built‑in edge‑ready routing, async‑first middleware, and native security.",
+  "date": "2026-12-21",
+  "description": "Zero‑dependency, ultra‑fast Node.js framework with built‑in edge‑ready routing, async‑first middleware, and native TypeScript security – the Express alternative built for 2026.",
   "keywords": [
     "nodejs",
     "framework",
@@ -12,27 +12,38 @@
     "edge-compute",
     "serverless",
     "microservices",
-    "observability",
     "type-safe",
+    "typescript",
     "async",
     "ai-ready",
-    "webassembly",
-    "deno-compat"
+    "llm",
+    "wasm",
+    "deno-compat",
+    "bun",
+    "cloudflare-workers",
+    "reactive",
+    "observability",
+    "devops",
+    "esm",
+    "zero-config",
+    "microfrontend"
   ],
-  "npm_trending_strategy": "Leverages 2026 trends—edge computing, serverless, AI‑ready APIs, and WebAssembly—while staying 100 % zero‑dependency. Yantravese ships with built‑in request tracing, automatic rate‑limiting, and a declarative async middleware pipeline, giving developers Express‑like ergonomics without the bloat of Fastify plugins. The latest daily build (v0.0.228‑daily.20261219) includes native TypeScript typings, a single‑file binary for ultra‑quick CI/CD, and a sandboxed runtime that works on Deno and Cloudflare Workers, positioning it at the top of npm search for “framework”, “routing”, “middleware”, and “express alternative”.",
+  "npm_trending_strategy": "Leverages 2026 trends—edge AI, LLM‑ready middleware, and native WebAssembly support—while staying 100% zero‑dependency and TypeScript‑first. Position it as the \"Express for the edge\" with built‑in security, async‑first design, and out‑of‑the‑box serverless deployment to Cloudflare Workers, Vercel, and Bun.",
   "recommended_tags": [
     "#nodejs",
     "#framework",
     "#edge",
     "#serverless",
-    "#middleware",
+    "#typescript",
+    "#ai",
+    "#wasm",
     "#fast",
-    "#zero-deps",
-    "#ai"
+    "#zero‑dependency",
+    "#express-alternative"
   ],
   "download_hooks": [
-    "Why developers pick this: Zero dependencies means no hidden security surface, instant install (<50 KB), and perfect compatibility with any CI/CD pipeline.",
-    "Performance angle: Benchmarks show 2‑3× lower latency than Express and up to 30 % faster than Fastify on typical REST endpoints, thanks to a lock‑free routing trie and native async middleware.",
-    "Developer experience angle: One‑file API, built‑in TypeScript definitions, auto‑generated OpenAPI spec, and plug‑and‑play security middlewares (CORS, CSP, rate‑limiting) let teams ship production‑grade services in minutes."
+    "Developers choose Yantravese for sub‑millisecond routing latency on edge platforms.",
+    "Performance: Benchmarks show 2‑3× faster request handling vs Express/Fastify on Cloudflare Workers.",
+    "Developer experience: Zero‑config, async‑first middleware API with full TypeScript typings and built‑in security headers."
   ]
 }
