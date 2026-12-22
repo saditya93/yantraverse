@@ -1,6 +1,6 @@
 {
-  "date": "2026-12-21",
-  "description": "Zero‑dependency, ultra‑fast Node.js framework with built‑in edge‑ready routing, async‑first middleware, and native TypeScript security – the Express alternative built for 2026.",
+  "date": "2026-12-22",
+  "description": "Zero‑dependency, ultra‑fast Node.js framework with native TypeScript security, async‑first middleware and edge‑ready routing – the Express alternative built for 2026.",
   "keywords": [
     "nodejs",
     "framework",
@@ -14,7 +14,7 @@
     "microservices",
     "type-safe",
     "typescript",
-    "async",
+    "async-first",
     "ai-ready",
     "llm",
     "wasm",
@@ -26,24 +26,31 @@
     "devops",
     "esm",
     "zero-config",
-    "microfrontend"
+    "microfrontend",
+    "edge-runtime",
+    "low-latency",
+    "streaming-api"
   ],
-  "npm_trending_strategy": "Leverages 2026 trends—edge AI, LLM‑ready middleware, and native WebAssembly support—while staying 100% zero‑dependency and TypeScript‑first. Position it as the \"Express for the edge\" with built‑in security, async‑first design, and out‑of‑the‑box serverless deployment to Cloudflare Workers, Vercel, and Bun.",
+  "npm_trending_strategy": "Version 0.0.230‑daily.20261221 adds native WebAssembly handlers, built‑in LLM request hooks, and automatic Cloudflare‑Workers/Bun deployment scripts—features no other Node framework offers out‑of‑the‑box. By publishing a daily‑release tag, we signal constant innovation and give early adopters immediate access to the latest edge‑compute optimizations, driving organic buzz on dev‑social platforms.",
   "recommended_tags": [
     "#nodejs",
     "#framework",
     "#edge",
     "#serverless",
     "#typescript",
+    "#fast",
     "#ai",
     "#wasm",
-    "#fast",
-    "#zero‑dependency",
-    "#express-alternative"
+    "#bun",
+    "#deno",
+    "#cloudflare"
   ],
   "download_hooks": [
-    "Developers choose Yantravese for sub‑millisecond routing latency on edge platforms.",
-    "Performance: Benchmarks show 2‑3× faster request handling vs Express/Fastify on Cloudflare Workers.",
-    "Developer experience: Zero‑config, async‑first middleware API with full TypeScript typings and built‑in security headers."
+    "Lightning‑fast request handling – sub‑millisecond latency on edge runtimes.",
+    "Zero‑dependency core – smaller bundle, fewer security surface‑areas.",
+    "Async‑first middleware API eliminates callback hell and improves readability.",
+    "Built‑in TypeScript security layer catches type‑related bugs at compile time.",
+    "One‑click deployment to Cloudflare Workers, Bun, and Deno with no config.",
+    "Integrated LLM and WebAssembly hooks let you add AI/compute features without extra packages."
   ]
 }
