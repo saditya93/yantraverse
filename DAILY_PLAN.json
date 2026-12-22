@@ -1,20 +1,22 @@
 {
-  "date": "2026-12-21",
+  "date": "2026-12-22",
   "category": "FEATURE",
-  "title": "Add Structured Request Logging with Correlation IDs",
-  "description": "Implement a lightweight, zero‑dependency logger that injects a unique correlation ID into each request and logs key request/response data in JSON format. This improves observability, aids debugging, and enables tracing across distributed services.",
+  "title": "Add configurable request/response logger middleware",
+  "description": "Provides built‑in observability by logging each incoming request and its response status. The logger is configurable (log level, format, output destination) and works out‑of‑the‑box without external dependencies, improving debugging and production monitoring.",
   "complexity": 7,
   "estimatedLoc": 180,
   "filesAffected": [
+    "src/logger.js",
     "src/middleware/logger.js",
     "src/app.js",
     "test/logger.test.js"
   ],
   "testCases": [
-    "Should generate a unique correlation ID per request and attach it to req.id",
-    "Should log request method, url, status, response time, and correlation ID in JSON format",
-    "Should preserve existing request flow and not interfere with other middleware"
+    "Verify that a GET request logs method, URL, timestamp, and response status at the default INFO level",
+    "Configure logger to DEBUG level and custom format; ensure logs contain request headers and body as defined",
+    "Disable the logger via config; confirm no log output is produced for subsequent requests",
+    "Set logger output to a file path; ensure log entries are appended to the file correctly"
   ],
-  "acceptance": "When the server runs, every incoming HTTP request receives a UUID v4 correlation ID accessible via req.id, and a single JSON log entry is emitted after the response finishes containing method, url, status, responseTimeMs, and the correlation ID. Logs are written to console (or a configurable stream) without breaking existing routes or middleware.",
-  "reason": "Enhanced observability is critical for production systems; correlation IDs enable end‑to‑end tracing, reduce time to diagnose issues, and align with industry best practices for logging, making yantraverse more enterprise‑ready."
+  "acceptance": "The logger middleware logs each request according to the provided configuration, does not alter request/response flow, supports disabling, custom formats, and file output, and all test cases pass without regressions in existing functionality.",
+  "reason": "Improves production readiness by giving developers and operators immediate visibility into traffic patterns and errors, reduces reliance on external logging packages, and aligns with the framework’s zero‑dependency philosophy."
 }

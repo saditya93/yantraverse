@@ -1,5 +1,9 @@
 # Changelog
 
+## [Automated] - 2026-12-22
+### FEATURE
+- Add configurable request/response logger middleware: Provides built‑in observability by logging each incoming request and its response status. The logger is configurable (log level, format, output destination) and works out‑of‑the‑box without external dependencies, improving debugging and production monitoring.
+
 ## [Automated] - 2026-12-21
 ### FEATURE
 - Add Structured Request Logging with Correlation IDs: Implement a lightweight, zero‑dependency logger that injects a unique correlation ID into each request and logs key request/response data in JSON format. This improves observability, aids debugging, and enables tracing across distributed services.
