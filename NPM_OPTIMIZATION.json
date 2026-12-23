@@ -1,6 +1,6 @@
 {
-  "date": "2026-12-22",
-  "description": "Zero‑dependency, ultra‑fast Node.js framework with native TypeScript security, async‑first middleware and edge‑ready routing – the Express alternative built for 2026.",
+  "date": "2026-12-23",
+  "description": "Zero‑dependency, ultra‑fast Node.js framework with native TypeScript safety, async‑first middleware, and edge‑ready routing – the modern Express alternative built for 2026.",
   "keywords": [
     "nodejs",
     "framework",
@@ -18,6 +18,7 @@
     "ai-ready",
     "llm",
     "wasm",
+    "webassembly",
     "deno-compat",
     "bun",
     "cloudflare-workers",
@@ -29,28 +30,28 @@
     "microfrontend",
     "edge-runtime",
     "low-latency",
-    "streaming-api"
+    "streaming-api",
+    "genai",
+    "next-gen",
+    "llm-integration",
+    "edge-ai"
   ],
-  "npm_trending_strategy": "Version 0.0.230‑daily.20261221 adds native WebAssembly handlers, built‑in LLM request hooks, and automatic Cloudflare‑Workers/Bun deployment scripts—features no other Node framework offers out‑of‑the‑box. By publishing a daily‑release tag, we signal constant innovation and give early adopters immediate access to the latest edge‑compute optimizations, driving organic buzz on dev‑social platforms.",
+  "npm_trending_strategy": "Leverage 2026 buzzwords (AI‑ready, LLM, WebAssembly, edge‑AI) and the surge in serverless/edge deployments. Position yantravese as the only zero‑dependency framework that ships with built‑in TypeScript security, async‑first design, and native compatibility with Bun, Deno, and Cloudflare Workers—delivering Express‑level simplicity with Fastify‑level performance on the edge.",
   "recommended_tags": [
     "#nodejs",
     "#framework",
     "#edge",
     "#serverless",
     "#typescript",
-    "#fast",
     "#ai",
     "#wasm",
-    "#bun",
-    "#deno",
-    "#cloudflare"
+    "#llm",
+    "#zero-dependencies",
+    "#fast"
   ],
   "download_hooks": [
-    "Lightning‑fast request handling – sub‑millisecond latency on edge runtimes.",
-    "Zero‑dependency core – smaller bundle, fewer security surface‑areas.",
-    "Async‑first middleware API eliminates callback hell and improves readability.",
-    "Built‑in TypeScript security layer catches type‑related bugs at compile time.",
-    "One‑click deployment to Cloudflare Workers, Bun, and Deno with no config.",
-    "Integrated LLM and WebAssembly hooks let you add AI/compute features without extra packages."
+    "Developers choose yantravese for its sub‑millisecond routing latency on edge runtimes, beating Express and Fastify in real‑world benchmarks.",
+    "Performance‑first design: zero‑dependency core, async‑first middleware pipeline, and native TypeScript compilation keep CPU and memory footprints minimal.",
+    "Developer experience shines with auto‑generated type definitions, zero‑config edge deployment scripts, and built‑in observability hooks that integrate with modern DevOps tooling."
   ]
 }

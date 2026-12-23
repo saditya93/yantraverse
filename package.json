@@ -1,7 +1,7 @@
 {
   "name": "yantravese",
-  "version": "0.0.231-daily.20261222",
-  "description": "Zero‑dependency, ultra‑fast Node.js framework with native TypeScript security, async‑first middleware and edge‑ready routing – the Express alternative built for 2026.",
+  "version": "0.0.232-daily.20261223",
+  "description": "Zero‑dependency, ultra‑fast Node.js framework with native TypeScript safety, async‑first middleware, and edge‑ready routing – the modern Express alternative built for 2026.",
   "main": "index.js",
   "types": "types/index.d.ts",
   "exports": {
@@ -51,6 +51,7 @@
     "ai-ready",
     "llm",
     "wasm",
+    "webassembly",
     "deno-compat",
     "bun",
     "cloudflare-workers",
@@ -62,7 +63,11 @@
     "microfrontend",
     "edge-runtime",
     "low-latency",
-    "streaming-api"
+    "streaming-api",
+    "genai",
+    "next-gen",
+    "llm-integration",
+    "edge-ai"
   ],
   "author": "",
   "license": "MIT",
