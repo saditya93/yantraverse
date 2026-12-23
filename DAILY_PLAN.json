@@ -1,22 +1,20 @@
 {
-  "date": "2026-12-22",
+  "date": "2026-12-23",
   "category": "FEATURE",
-  "title": "Add configurable request/response logger middleware",
-  "description": "Provides built‑in observability by logging each incoming request and its response status. The logger is configurable (log level, format, output destination) and works out‑of‑the‑box without external dependencies, improving debugging and production monitoring.",
+  "title": "Graceful Shutdown & Health‑Check Endpoints",
+  "description": "Adds a built‑in health‑check route and a graceful shutdown handler that drains connections, stops new requests, and flushes logs. This improves reliability in container orchestration environments and gives ops a quick way to verify service health.",
   "complexity": 7,
   "estimatedLoc": 180,
   "filesAffected": [
-    "src/logger.js",
-    "src/middleware/logger.js",
-    "src/app.js",
-    "test/logger.test.js"
+    "src/server.js",
+    "src/middleware/healthCheck.js",
+    "test/healthCheck.test.js",
+    "test/gracefulShutdown.test.js"
   ],
   "testCases": [
-    "Verify that a GET request logs method, URL, timestamp, and response status at the default INFO level",
-    "Configure logger to DEBUG level and custom format; ensure logs contain request headers and body as defined",
-    "Disable the logger via config; confirm no log output is produced for subsequent requests",
-    "Set logger output to a file path; ensure log entries are appended to the file correctly"
+    "Verify GET /health returns 200 with {status:\"ok\"} and correct uptime",
+    "Simulate SIGTERM, assert server stops accepting new connections, finishes in‑flight requests, and exits with code 0"
   ],
-  "acceptance": "The logger middleware logs each request according to the provided configuration, does not alter request/response flow, supports disabling, custom formats, and file output, and all test cases pass without regressions in existing functionality.",
-  "reason": "Improves production readiness by giving developers and operators immediate visibility into traffic patterns and errors, reduces reliance on external logging packages, and aligns with the framework’s zero‑dependency philosophy."
+  "acceptance": "Health‑check endpoint returns JSON status and uptime; on SIGTERM the server stops accepting new requests, waits up to 10 s for active requests to finish, logs shutdown steps, and exits cleanly without unhandled rejections.",
+  "reason": "Containers and load balancers rely on health probes and graceful termination to avoid dropped traffic and resource leaks. Providing this out‑of‑the‑box eliminates a common source of production incidents for yantraverse users."
 }

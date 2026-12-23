@@ -1,5 +1,9 @@
 # Changelog
 
+## [Automated] - 2026-12-23
+### FEATURE
+- Graceful Shutdown & Health‑Check Endpoints: Adds a built‑in health‑check route and a graceful shutdown handler that drains connections, stops new requests, and flushes logs. This improves reliability in container orchestration environments and gives ops a quick way to verify service health.
+
 ## [Automated] - 2026-12-22
 ### FEATURE
 - Add configurable request/response logger middleware: Provides built‑in observability by logging each incoming request and its response status. The logger is configurable (log level, format, output destination) and works out‑of‑the‑box without external dependencies, improving debugging and production monitoring.
