@@ -1,5 +1,9 @@
 # Changelog
 
+## [Automated] - 2026-12-24
+### FEATURE
+- Add Zero‑Dependency JSON Schema Request Validation Middleware: Provides automatic validation of request bodies, query strings, and params against user‑defined JSON schemas. Invalid requests receive a 400 response with detailed error messages, improving security and developer ergonomics without adding external dependencies.
+
 ## [Automated] - 2026-12-23
 ### FEATURE
 - Graceful Shutdown & Health‑Check Endpoints: Adds a built‑in health‑check route and a graceful shutdown handler that drains connections, stops new requests, and flushes logs. This improves reliability in container orchestration environments and gives ops a quick way to verify service health.

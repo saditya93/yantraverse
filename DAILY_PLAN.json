@@ -1,20 +1,21 @@
 {
-  "date": "2026-12-23",
+  "date": "2026-12-24",
   "category": "FEATURE",
-  "title": "Graceful Shutdown & Health‑Check Endpoints",
-  "description": "Adds a built‑in health‑check route and a graceful shutdown handler that drains connections, stops new requests, and flushes logs. This improves reliability in container orchestration environments and gives ops a quick way to verify service health.",
+  "title": "Add Zero‑Dependency JSON Schema Request Validation Middleware",
+  "description": "Provides automatic validation of request bodies, query strings, and params against user‑defined JSON schemas. Invalid requests receive a 400 response with detailed error messages, improving security and developer ergonomics without adding external dependencies.",
   "complexity": 7,
   "estimatedLoc": 180,
   "filesAffected": [
-    "src/server.js",
-    "src/middleware/healthCheck.js",
-    "test/healthCheck.test.js",
-    "test/gracefulShutdown.test.js"
+    "src/middleware/validation.js",
+    "src/types.js",
+    "test/validation.test.js"
   ],
   "testCases": [
-    "Verify GET /health returns 200 with {status:\"ok\"} and correct uptime",
-    "Simulate SIGTERM, assert server stops accepting new connections, finishes in‑flight requests, and exits with code 0"
+    "Valid request body passes and reaches the route handler",
+    "Invalid request body returns 400 with a descriptive error payload",
+    "Validation works for query parameters and URL params",
+    "Custom error formatter can be injected and is used for error responses"
   ],
-  "acceptance": "Health‑check endpoint returns JSON status and uptime; on SIGTERM the server stops accepting new requests, waits up to 10 s for active requests to finish, logs shutdown steps, and exits cleanly without unhandled rejections.",
-  "reason": "Containers and load balancers rely on health probes and graceful termination to avoid dropped traffic and resource leaks. Providing this out‑of‑the‑box eliminates a common source of production incidents for yantraverse users."
+  "acceptance": "When a route registers a schema, incoming requests are validated; valid data proceeds, invalid data aborts with status 400 and a JSON error object. The middleware can be globally applied or per‑route, supports body, query, and params, and allows a custom error formatter. All unit tests pass and coverage for the new code is ≥90%.",
+  "reason": "Ensures data integrity at the edge of the application, reduces boilerplate validation code, and mitigates injection attacks, addressing a common pain point for Yantraverse users while keeping the framework lightweight."
 }
