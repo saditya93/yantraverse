@@ -1,5 +1,9 @@
 # Changelog
 
+## [Automated] - 2026-12-25
+### FEATURE
+- Add Request ID Middleware and Structured Logging Integration: Introduce a lightweight middleware that generates a unique X-Request-Id for every incoming request, propagates it through the request lifecycle, and integrates it into the framework's logger. This enhances traceability, debugging, and observability in production environments.
+
 ## [Automated] - 2026-12-24
 ### FEATURE
 - Add Zero‑Dependency JSON Schema Request Validation Middleware: Provides automatic validation of request bodies, query strings, and params against user‑defined JSON schemas. Invalid requests receive a 400 response with detailed error messages, improving security and developer ergonomics without adding external dependencies.
