@@ -1,7 +1,7 @@
 {
   "name": "yantravese",
-  "version": "0.0.233-daily.20261224",
-  "description": "Zero‑dependency, ultra‑fast Node.js framework with native TypeScript safety, async‑first middleware, and edge‑ready routing – the modern Express alternative built for 2026.",
+  "version": "0.0.234-daily.20261225",
+  "description": "Zero‑dependency, async‑first Node.js framework that delivers Express‑level simplicity with Fastify‑level speed—now AI‑ready, edge‑native, and 100 % TypeScript safe.",
   "main": "index.js",
   "types": "types/index.d.ts",
   "exports": {
@@ -67,7 +67,11 @@
     "streaming-api",
     "next-gen",
     "edge-ai",
-    "cloud-native"
+    "cloud-native",
+    "observable",
+    "streaming",
+    "low-overhead",
+    "ultra-fast"
   ],
   "author": "",
   "license": "MIT",
