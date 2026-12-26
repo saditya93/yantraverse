@@ -1,5 +1,9 @@
 # Changelog
 
+## [Automated] - 2026-12-26
+### FEATURE
+- Graceful shutdown with signal handling: Adds support for SIGINT/SIGTERM to gracefully stop the yantraverse server, allowing in‑flight requests to finish and releasing resources. Improves reliability and prevents abrupt termination in production environments.
+
 ## [Automated] - 2026-12-25
 ### FEATURE
 - Add Request ID Middleware and Structured Logging Integration: Introduce a lightweight middleware that generates a unique X-Request-Id for every incoming request, propagates it through the request lifecycle, and integrates it into the framework's logger. This enhances traceability, debugging, and observability in production environments.

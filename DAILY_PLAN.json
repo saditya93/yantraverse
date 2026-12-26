@@ -1,23 +1,18 @@
 {
-  "date": "2026-12-25",
+  "date": "2026-12-26",
   "category": "FEATURE",
-  "title": "Add Request ID Middleware and Structured Logging Integration",
-  "description": "Introduce a lightweight middleware that generates a unique X-Request-Id for every incoming request, propagates it through the request lifecycle, and integrates it into the framework's logger. This enhances traceability, debugging, and observability in production environments.",
-  "complexity": 7,
-  "estimatedLoc": 180,
+  "title": "Graceful shutdown with signal handling",
+  "description": "Adds support for SIGINT/SIGTERM to gracefully stop the yantraverse server, allowing in‑flight requests to finish and releasing resources. Improves reliability and prevents abrupt termination in production environments.",
+  "complexity": 6,
+  "estimatedLoc": 150,
   "filesAffected": [
-    "src/middleware/requestId.js",
-    "src/logger.js",
-    "src/app.js",
-    "test/requestId.test.js"
+    "src/server.js",
+    "test/server.gracefulShutdown.test.js"
   ],
   "testCases": [
-    "Verify that a UUID v4 X-Request-Id header is added when the client does not provide one",
-    "Confirm that an existing X-Request-Id header is preserved and propagated",
-    "Ensure the request object has a .id property matching the header value",
-    "Check that log entries for a request include the correct request ID",
-    "Validate that async handlers retain the same request ID across await boundaries"
+    "Simulate a SIGTERM while a request is processing and verify the server stops accepting new connections but completes the in‑flight request before exiting",
+    "Send a SIGINT to a running server with no active connections and confirm the process exits with code 0 and all listeners are closed"
   ],
-  "acceptance": "All test cases pass; the middleware adds or preserves X-Request-Id, attaches it to req.id, sets the response header, and the logger outputs the request ID in every log line for that request. No performance regression or breaking changes observed in existing routing or middleware flow.",
-  "reason": "Observability is critical for production services. A request identifier enables end‑to‑end tracing across logs, metrics, and external systems, reducing mean‑time‑to‑resolution for incidents without adding external dependencies."
+  "acceptance": "When the process receives SIGINT or SIGTERM, the server stops accepting new connections, waits for all active requests to finish (with a configurable timeout), closes all listeners, logs shutdown steps, and exits with status 0. If the timeout expires, the process force‑exits with status 1.",
+  "reason": "Ensures production stability by preventing data loss and resource leaks during deployments, restarts, or container shutdowns, a common requirement for any robust Node.js framework."
 }
