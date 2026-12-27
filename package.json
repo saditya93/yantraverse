@@ -1,7 +1,7 @@
 {
   "name": "yantravese",
-  "version": "0.0.235-daily.20261226",
-  "description": "Zero‑dependency, async‑first Node.js framework that gives Express‑level simplicity, Fastify‑level speed, and built‑in AI‑ready edge support—100 % TypeScript safe.",
+  "version": "0.0.236-daily.20261227",
+  "description": "A zero‑dependency, async‑first Node.js framework that delivers Express‑level simplicity, Fastify‑level performance, and built‑in AI‑ready edge execution—all with full TypeScript safety.",
   "main": "index.js",
   "types": "types/index.d.ts",
   "exports": {
@@ -49,7 +49,6 @@
     "genai",
     "llm",
     "edge-runtime",
-    "edge-compute",
     "cloudflare-workers",
     "bun",
     "deno-compat",
@@ -68,7 +67,14 @@
     "next-gen",
     "observability",
     "zero-config",
-    "esm"
+    "esm",
+    "aiops",
+    "prompt‑engineering",
+    "llm‑middleware",
+    "vector‑search",
+    "edge‑ai",
+    "runtimes‑as‑a‑service",
+    "no‑build"
   ],
   "author": "",
   "license": "MIT",
