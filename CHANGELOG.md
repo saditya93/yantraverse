@@ -1,5 +1,9 @@
 # Changelog
 
+## [Automated] - 2026-12-27
+### FEATURE
+- Add Graceful Shutdown with Signal Handling: Implements process signal listeners (SIGINT, SIGTERM) to gracefully stop the server, close connections, and flush logs. This prevents abrupt termination, protects in‑flight requests, and improves reliability in production deployments.
+
 ## [Automated] - 2026-12-26
 ### FEATURE
 - Graceful shutdown with signal handling: Adds support for SIGINT/SIGTERM to gracefully stop the yantraverse server, allowing in‑flight requests to finish and releasing resources. Improves reliability and prevents abrupt termination in production environments.

@@ -1,18 +1,19 @@
 {
-  "date": "2026-12-26",
+  "date": "2026-12-27",
   "category": "FEATURE",
-  "title": "Graceful shutdown with signal handling",
-  "description": "Adds support for SIGINT/SIGTERM to gracefully stop the yantraverse server, allowing in‑flight requests to finish and releasing resources. Improves reliability and prevents abrupt termination in production environments.",
-  "complexity": 6,
-  "estimatedLoc": 150,
+  "title": "Add Graceful Shutdown with Signal Handling",
+  "description": "Implements process signal listeners (SIGINT, SIGTERM) to gracefully stop the server, close connections, and flush logs. This prevents abrupt termination, protects in‑flight requests, and improves reliability in production deployments.",
+  "complexity": 7,
+  "estimatedLoc": 180,
   "filesAffected": [
     "src/server.js",
-    "test/server.gracefulShutdown.test.js"
+    "src/shutdown.js",
+    "test/shutdown.test.js"
   ],
   "testCases": [
-    "Simulate a SIGTERM while a request is processing and verify the server stops accepting new connections but completes the in‑flight request before exiting",
-    "Send a SIGINT to a running server with no active connections and confirm the process exits with code 0 and all listeners are closed"
+    "Simulate SIGINT and verify server stops accepting new requests while completing existing ones",
+    "Simulate SIGTERM and ensure all open database/redis connections are closed and logger flushes"
   ],
-  "acceptance": "When the process receives SIGINT or SIGTERM, the server stops accepting new connections, waits for all active requests to finish (with a configurable timeout), closes all listeners, logs shutdown steps, and exits with status 0. If the timeout expires, the process force‑exits with status 1.",
-  "reason": "Ensures production stability by preventing data loss and resource leaks during deployments, restarts, or container shutdowns, a common requirement for any robust Node.js framework."
+  "acceptance": "When the process receives SIGINT or SIGTERM, the framework stops accepting new requests, waits for ongoing requests to finish (or times out after 5 seconds), closes all registered resources, logs shutdown steps, and exits with code 0. No unhandled promise rejections or resource leaks should remain.",
+  "reason": "Production environments (containers, serverless, VM) frequently send termination signals; handling them gracefully eliminates dropped requests, data loss, and corrupted state, directly boosting uptime and user trust."
 }
