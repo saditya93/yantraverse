@@ -1,19 +1,19 @@
 {
-  "date": "2026-12-27",
+  "date": "2026-12-28",
   "category": "FEATURE",
-  "title": "Add Graceful Shutdown with Signal Handling",
-  "description": "Implements process signal listeners (SIGINT, SIGTERM) to gracefully stop the server, close connections, and flush logs. This prevents abrupt termination, protects in‑flight requests, and improves reliability in production deployments.",
+  "title": "Graceful Shutdown & Process Signal Handling",
+  "description": "Adds a coordinated graceful shutdown mechanism that listens for termination signals (SIGINT, SIGTERM) and safely stops the server, drains ongoing requests, and releases resources. This prevents abrupt connection drops and data loss in production deployments.",
   "complexity": 7,
   "estimatedLoc": 180,
   "filesAffected": [
     "src/server.js",
-    "src/shutdown.js",
-    "test/shutdown.test.js"
+    "src/gracefulShutdown.js",
+    "test/gracefulShutdown.test.js"
   ],
   "testCases": [
-    "Simulate SIGINT and verify server stops accepting new requests while completing existing ones",
-    "Simulate SIGTERM and ensure all open database/redis connections are closed and logger flushes"
+    "Simulate SIGTERM while active requests are in-flight and verify the server stops accepting new connections, completes existing requests, and exits with code 0",
+    "Trigger SIGINT during idle state and confirm that all middleware cleanup hooks are called and resources (e.g., DB pools) are released"
   ],
-  "acceptance": "When the process receives SIGINT or SIGTERM, the framework stops accepting new requests, waits for ongoing requests to finish (or times out after 5 seconds), closes all registered resources, logs shutdown steps, and exits with code 0. No unhandled promise rejections or resource leaks should remain.",
-  "reason": "Production environments (containers, serverless, VM) frequently send termination signals; handling them gracefully eliminates dropped requests, data loss, and corrupted state, directly boosting uptime and user trust."
+  "acceptance": "When the process receives SIGINT or SIGTERM, the framework stops accepting new requests, allows up to 10 seconds for active requests to finish, then closes the HTTP server, releases all registered resources, and exits with status 0. All cleanup hooks must be executed and no unhandled promise rejections should occur.",
+  "reason": "Ensures production stability by avoiding abrupt termination, which can cause client errors, corrupted data, or resource leaks. Aligns yantraverse with best‑practice Node.js deployment patterns and improves reliability for customers running the framework in containerized or serverless environments."
 }

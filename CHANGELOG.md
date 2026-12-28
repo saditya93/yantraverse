@@ -1,5 +1,9 @@
 # Changelog
 
+## [Automated] - 2026-12-28
+### FEATURE
+- Graceful Shutdown & Process Signal Handling: Adds a coordinated graceful shutdown mechanism that listens for termination signals (SIGINT, SIGTERM) and safely stops the server, drains ongoing requests, and releases resources. This prevents abrupt connection drops and data loss in production deployments.
+
 ## [Automated] - 2026-12-27
 ### FEATURE
 - Add Graceful Shutdown with Signal Handling: Implements process signal listeners (SIGINT, SIGTERM) to gracefully stop the server, close connections, and flush logs. This prevents abrupt termination, protects in‑flight requests, and improves reliability in production deployments.
