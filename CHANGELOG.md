@@ -1,5 +1,9 @@
 # Changelog
 
+## [Automated] - 2026-12-29
+### FEATURE
+- Add Graceful Shutdown with Health Check Endpoint: Implements a process-wide graceful shutdown that closes open connections, flushes logs and stops the server without dropping in‑flight requests. Introduces a `/healthz` endpoint that reports service readiness and liveness, enabling Kubernetes and load‑balancers to route traffic safely.
+
 ## [Automated] - 2026-12-28
 ### FEATURE
 - Graceful Shutdown & Process Signal Handling: Adds a coordinated graceful shutdown mechanism that listens for termination signals (SIGINT, SIGTERM) and safely stops the server, drains ongoing requests, and releases resources. This prevents abrupt connection drops and data loss in production deployments.
