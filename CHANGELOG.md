@@ -1,5 +1,9 @@
 # Changelog
 
+## [Automated] - 2026-12-30
+### FEATURE
+- Add request body validation middleware: Introduce a lightweight, schema‑based request body validator that integrates with the existing routing layer. This reduces boiler‑plate checks, prevents malformed payloads, and improves security by rejecting invalid data early.
+
 ## [Automated] - 2026-12-29
 ### FEATURE
 - Add Graceful Shutdown with Health Check Endpoint: Implements a process-wide graceful shutdown that closes open connections, flushes logs and stops the server without dropping in‑flight requests. Introduces a `/healthz` endpoint that reports service readiness and liveness, enabling Kubernetes and load‑balancers to route traffic safely.

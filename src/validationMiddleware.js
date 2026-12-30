@@ -1,67 +1,54 @@
 // src/validationMiddleware.js
 /**
- * Simple request validation middleware for Express.
- * Supports validation of request body, query and params against a lightweight schema.
- * The schema format is:
- * {
- *   body: { fieldName: { type: 'string'|'number'|'boolean', required: true|false } },
- *   query: { ... },
- *   params: { ... }
- * }
- *
- * Each field definition may include:
- *   - type: expected JavaScript primitive type (string, number, boolean)
- *   - required: whether the field must be present (default false)
- *   - validator: optional custom function (value) => string|null returning error message or null
- *
- * The middleware returns a 400 response with a JSON payload describing all validation errors.
- *
- * @param {Object} schema Validation schema
- * @returns {Function} Express middleware function
+ * Request body validation middleware using AJV.
+ * @module validationMiddleware
  */
-function validateRequest (schema = {}) {
-  const locations = ['body', 'query', 'params']
+const Ajv = require('ajv')
+const addFormats = require('ajv-formats')
 
+const ajv = new Ajv({ allErrors: true, coerceTypes: true })
+addFormats(ajv)
+
+/**
+ * Generate a middleware that validates req.body against a JSON schema.
+ * If validation fails, responds with 400 and error details.
+ * In production mode, validation failures are logged.
+ * @param {object} schema JSON schema to validate against
+ * @returns {function} Express middleware
+ */
+function validateBody (schema) {
+  if (!schema || typeof schema !== 'object') {
+    throw new Error('A valid JSON schema object must be provided to validateBody')
+  }
+  const validate = ajv.compile(schema)
   return function (req, res, next) {
-    const errors = []
-
-    locations.forEach(loc => {
-      if (!schema[loc]) return
-      const definition = schema[loc]
-      const source = req[loc] || {}
-
-      Object.keys(definition).forEach(field => {
-        const rules = definition[field]
-        const value = source[field]
-        const hasValue = Object.prototype.hasOwnProperty.call(source, field)
-
-        if (rules.required && !hasValue) {
-          errors.push({ location: loc, field, message: 'required' })
-          return
-        }
-
-        if (!hasValue) return // skip further checks for optional missing fields
-
-        if (rules.type && typeof value !== rules.type) {
-          errors.push({ location: loc, field, message: `expected ${rules.type}` })
-          return
-        }
-
-        if (typeof rules.validator === 'function') {
-          const customMsg = rules.validator(value)
-          if (typeof customMsg === 'string' && customMsg) {
-            errors.push({ location: loc, field, message: customMsg })
-          }
-        }
-      })
-    })
-
-    if (errors.length) {
-      res.status(400).json({ errors })
-    } else {
-      next()
+    // If no schema was attached, just continue
+    if (!validate) {
+      return next()
     }
+    const valid = validate(req.body)
+    if (valid) {
+      return next()
+    }
+    const errorDetails = (validate.errors || []).map(err => {
+      return {
+        message: err.message,
+        path: err.instancePath || err.schemaPath,
+        keyword: err.keyword
+      }
+    })
+    const errorResponse = {
+      error: 'Invalid request body',
+      details: errorDetails
+    }
+    if (process.env.NODE_ENV === 'production') {
+      // eslint-disable-next-line no-console
+      console.error('Body validation failed:', errorResponse)
+    }
+    res.status(400).json(errorResponse)
   }
 }
 
-module.exports = { validateRequest }
+module.exports = {
+  validateBody
+}

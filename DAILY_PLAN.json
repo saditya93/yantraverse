@@ -1,22 +1,19 @@
 {
-  "date": "2026-12-29",
+  "date": "2026-12-30",
   "category": "FEATURE",
-  "title": "Add Graceful Shutdown with Health Check Endpoint",
-  "description": "Implements a process-wide graceful shutdown that closes open connections, flushes logs and stops the server without dropping in‑flight requests. Introduces a `/healthz` endpoint that reports service readiness and liveness, enabling Kubernetes and load‑balancers to route traffic safely.",
+  "title": "Add request body validation middleware",
+  "description": "Introduce a lightweight, schema‑based request body validator that integrates with the existing routing layer. This reduces boiler‑plate checks, prevents malformed payloads, and improves security by rejecting invalid data early.",
   "complexity": 7,
   "estimatedLoc": 180,
   "filesAffected": [
-    "src/server.js",
-    "src/health.js",
-    "test/health.test.js",
-    "test/shutdown.test.js"
+    "src/validationMiddleware.js",
+    "src/app.js",
+    "test/validationMiddleware.test.js"
   ],
   "testCases": [
-    "Verify that GET /healthz returns 200 with JSON {status:'ok'} when server is running",
-    "Simulate SIGTERM, ensure server stops accepting new connections but finishes ongoing requests before exiting",
-    "Assert that after graceful shutdown the process exits with code 0",
-    "Check that logger records shutdown start and completion messages"
+    "Validate that a POST request with a valid JSON body passes through and reaches the handler",
+    "Validate that a POST request with missing required fields returns a 400 error with a descriptive message"
   ],
-  "acceptance": "- `/healthz` returns 200 and correct JSON while server is up\n- On SIGINT/SIGTERM the server stops accepting new requests within 100 ms\n- Existing requests complete before the process exits\n- No unhandled promise rejections or resource leaks during shutdown\n- Logs contain \"Shutdown initiated\" and \"Shutdown complete\" entries",
-  "reason": "Provides production‑grade reliability for deployments in containers/orchestrators, prevents abrupt request termination, and gives operators a standard health endpoint for monitoring and auto‑recovery."
+  "acceptance": "When the middleware is registered, any route that supplies a validation schema will automatically reject invalid payloads with status 400 and a clear error object; valid payloads proceed unchanged to the next handler. Middleware must not affect routes without a schema and must log validation failures in production mode.",
+  "reason": "Ensures data integrity across the API surface, cuts down on repetitive validation code, and aligns with security best practices, directly impacting reliability and developer productivity."
 }

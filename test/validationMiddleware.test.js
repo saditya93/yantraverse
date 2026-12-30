@@ -1,77 +1,69 @@
 // test/validationMiddleware.test.js
-const express = require('express')
+/**
+ * Unit tests for validationMiddleware
+ */
 const request = require('supertest')
-const { validateRequest } = require('../src/validationMiddleware')
+const express = require('express')
+const { validateBody } = require('../src/validationMiddleware')
 
 /**
- * Helper to create an Express app with the supplied middleware and a test handler.
- * @param {Function} middleware
- * @returns {Express.Application}
+ * Helper to create an app with a single POST route using the provided schema
+ * @param {object} schema JSON schema for body validation
+ * @returns {object} Express app instance
  */
-function createApp (middleware) {
+function createApp (schema) {
   const app = express()
   app.use(express.json())
-  app.use(middleware)
-  app.post('/test/:id', (req, res) => {
-    res.json({ success: true, received: req.body })
+  app.post('/test', validateBody(schema), (req, res) => {
+    res.status(200).json({ received: req.body })
   })
   return app
 }
 
-describe('validateRequest middleware', () => {
-  test('passes valid request through to handler', async () => {
-    const schema = {
-      body: {
-        name: { type: 'string', required: true },
-        age: { type: 'number' }
-      },
-      params: {
-        id: { type: 'string', required: true }
-      }
-    }
-    const app = createApp(validateRequest(schema))
-    await request(app)
-      .post('/test/123')
-      .send({ name: 'Alice', age: 30 })
+describe('validationMiddleware', () => {
+  const validSchema = {
+    type: 'object',
+    required: ['name', 'age'],
+    properties: {
+      name: { type: 'string' },
+      age: { type: 'integer', minimum: 0 }
+    },
+    additionalProperties: false
+  }
+
+  test('passes valid payload to handler', async () => {
+    const app = createApp(validSchema)
+    const payload = { name: 'Alice', age: 30 }
+    const response = await request(app)
+      .post('/test')
+      .send(payload)
       .expect(200)
-      .expect(res => {
-        if (!res.body.success) throw new Error('handler not reached')
-        if (res.body.received.name !== 'Alice') throw new Error('incorrect body')
-      })
+    expect(response.body).toEqual({ received: payload })
   })
 
-  test('returns 400 with error details for invalid body', async () => {
-    const schema = {
-      body: {
-        email: { type: 'string', required: true, validator: v => /@/.test(v) ? null : 'invalid email' },
-        count: { type: 'number', required: true }
-      }
-    }
-    const app = createApp(validateRequest(schema))
-    await request(app)
-      .post('/test/abc')
-      .send({ email: 'not-an-email', count: 'ten' })
+  test('rejects payload missing required fields', async () => {
+    const app = createApp(validSchema)
+    const payload = { name: 'Bob' } // age missing
+    const response = await request(app)
+      .post('/test')
+      .send(payload)
       .expect(400)
-      .expect(res => {
-        const errors = res.body.errors
-        if (!Array.isArray(errors)) throw new Error('errors not array')
-        const emailError = errors.find(e => e.field === 'email')
-        const countError = errors.find(e => e.field === 'count')
-        if (!emailError || emailError.message !== 'invalid email') throw new Error('email error missing')
-        if (!countError || countError.message !== 'expected number') throw new Error('count error missing')
-      })
+    expect(response.body).toHaveProperty('error', 'Invalid request body')
+    expect(response.body).toHaveProperty('details')
+    const messages = response.body.details.map(d => d.message)
+    expect(messages).toContain("must have required property 'age'")
   })
 
-  test('ignores optional fields when missing', async () => {
-    const schema = {
-      body: {
-        optionalField: { type: 'string' }
-      }
-    }
-    const app = createApp(validateRequest(schema))
-    await request(app)
-      .post('/test/xyz')
-      .send({})
+  test('does not interfere with routes without schema', async () => {
+    const app = express()
+    app.use(express.json())
+    app.post('/no-schema', (req, res) => {
+      res.status(200).json({ ok: true })
+    })
+    const response = await request(app)
+      .post('/no-schema')
+      .send({ whatever: 'data' })
       .expect(200)
+    expect(response.body).toEqual({ ok: true })
   })
 })
