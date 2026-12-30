@@ -1,6 +1,6 @@
 {
-  "date": "2026-12-29",
-  "description": "Zero‑dependency, async‑first Node.js framework that delivers Express‑style simplicity with Fastify‑level speed, built‑in AI‑ready edge execution, and full TypeScript safety.",
+  "date": "2026-12-30",
+  "description": "Zero‑dependency, async‑first Node.js framework that feels like Express, runs at Fastify speed, and ships with built‑in AI‑ready edge execution & type‑safe telemetry.",
   "keywords": [
     "nodejs",
     "framework",
@@ -28,41 +28,36 @@
     "streaming",
     "observable",
     "reactive",
-    "devops",
-    "cloud-native",
-    "ultra-fast",
-    "next-gen",
-    "observability",
     "telemetry",
-    "aiops",
-    "prompt-engineering",
+    "observability",
     "vector-search",
     "rag",
     "edge-ai",
     "grpc",
     "websocket",
     "sse",
-    "microfrontend",
     "ci-cd",
     "gitops",
-    "edge-functions"
+    "edge-functions",
+    "next-gen",
+    "ultra-fast"
   ],
-  "npm_trending_strategy": "Leverages the 2026 AI‑edge boom by bundling LLM middleware, vector‑search helpers, and RAG utilities directly into the core router, while staying zero‑dependency and fully typed—so developers get cutting‑edge AI capabilities without extra packages or build steps.",
+  "npm_trending_strategy": "Leverage the 2026 surge in AI‑first and edge‑computing workloads: yantravese bundles a native LLM‑ready runtime, zero‑config telemetry, and cross‑runtime support (Node, Bun, Deno, Cloudflare Workers) while keeping the familiar Express‑style API. The async‑first design and built‑in streaming observables give developers the speed of Fastify plus AI‑centric primitives that no other classic framework offers.",
   "recommended_tags": [
     "#nodejs",
     "#framework",
-    "#expressalternative",
+    "#expressAlternative",
     "#fast",
     "#typescript",
-    "#ai",
-    "#edge",
+    "#aiReady",
+    "#edgeRuntime",
     "#serverless",
-    "#microservices",
-    "#lowlatency"
+    "#observability",
+    "#genAI"
   ],
   "download_hooks": [
-    "Developers choose yantravese for instant AI‑ready routing—LLM, vector search, and RAG built in, no extra libs needed.",
-    "Benchmarks show 2× faster request handling vs Express and 30% lower latency than Fastify on edge runtimes.",
-    "Zero‑dependency, fully typed API means zero config, instant IDE autocomplete, and a frictionless dev experience from local to Cloudflare Workers."
+    "🚀 Lightning‑fast routing with zero‑dependency core – no bloat, no compile‑time overhead.",
+    "🤖 AI‑ready out of the box: built‑in LLM adapters, vector‑search helpers, and edge‑function deployment targets.",
+    "🛠️ Developer‑first experience: Express‑style API, full TypeScript inference, live‑reload middleware, and integrated telemetry dashboards."
   ]
 }
