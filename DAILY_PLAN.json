@@ -1,19 +1,19 @@
 {
-  "date": "2026-12-30",
+  "date": "2026-12-31",
   "category": "FEATURE",
-  "title": "Add request body validation middleware",
-  "description": "Introduce a lightweight, schema‑based request body validator that integrates with the existing routing layer. This reduces boiler‑plate checks, prevents malformed payloads, and improves security by rejecting invalid data early.",
+  "title": "Add Built‑in Request/Response Logging Middleware",
+  "description": "Introduce a lightweight, configurable logging middleware that captures request method, URL, status code, response time, and optional request/response bodies. This gives developers insight into traffic patterns and aids debugging without adding external dependencies.",
   "complexity": 7,
   "estimatedLoc": 180,
   "filesAffected": [
-    "src/validationMiddleware.js",
+    "src/middleware/logger.js",
     "src/app.js",
-    "test/validationMiddleware.test.js"
+    "test/logger.test.js"
   ],
   "testCases": [
-    "Validate that a POST request with a valid JSON body passes through and reaches the handler",
-    "Validate that a POST request with missing required fields returns a 400 error with a descriptive message"
+    "Logs correct method, URL, status, and response time for a successful GET request",
+    "Logs request and response bodies when body logging is enabled and respects size limits"
   ],
-  "acceptance": "When the middleware is registered, any route that supplies a validation schema will automatically reject invalid payloads with status 400 and a clear error object; valid payloads proceed unchanged to the next handler. Middleware must not affect routes without a schema and must log validation failures in production mode.",
-  "reason": "Ensures data integrity across the API surface, cuts down on repetitive validation code, and aligns with security best practices, directly impacting reliability and developer productivity."
+  "acceptance": "Middleware can be enabled via app.use(logger({body: true, maxBodySize: 1024})) and logs a JSON line to console for each request; logs do not affect response latency beyond <2ms on typical routes; logs are omitted when NODE_ENV=production unless explicitly forced; test suite validates log output format and configurable options.",
+  "reason": "Observability is a common pain point; adding native logging eliminates the need for third‑party packages, aligns with the zero‑dependency goal, and improves production monitoring and debugging efficiency."
 }

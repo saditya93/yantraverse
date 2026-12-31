@@ -1,5 +1,9 @@
 # Changelog
 
+## [Automated] - 2026-12-31
+### FEATURE
+- Add Built‑in Request/Response Logging Middleware: Introduce a lightweight, configurable logging middleware that captures request method, URL, status code, response time, and optional request/response bodies. This gives developers insight into traffic patterns and aids debugging without adding external dependencies.
+
 ## [Automated] - 2026-12-30
 ### FEATURE
 - Add request body validation middleware: Introduce a lightweight, schema‑based request body validator that integrates with the existing routing layer. This reduces boiler‑plate checks, prevents malformed payloads, and improves security by rejecting invalid data early.
