@@ -1,7 +1,7 @@
 {
   "name": "yantravese",
-  "version": "0.0.239-daily.20261230",
-  "description": "Zero‑dependency, async‑first Node.js framework that feels like Express, runs at Fastify speed, and ships with built‑in AI‑ready edge execution & type‑safe telemetry.",
+  "version": "0.0.240-daily.20261231",
+  "description": "Express‑compatible, ultra‑fast Node.js framework with zero dependencies, built‑in AI‑ready edge runtime and type‑safe telemetry.",
   "main": "index.js",
   "types": "types/index.d.ts",
   "exports": {
@@ -40,7 +40,7 @@
     "routing",
     "middleware",
     "express-alternative",
-    "fast",
+    "fastify-speed",
     "zero-dependencies",
     "typescript",
     "type-safe",
@@ -73,7 +73,12 @@
     "gitops",
     "edge-functions",
     "next-gen",
-    "ultra-fast"
+    "ultra-fast",
+    "generative-ai",
+    "multimodal",
+    "aiops",
+    "devops",
+    "cloud-native"
   ],
   "author": "",
   "license": "MIT",
