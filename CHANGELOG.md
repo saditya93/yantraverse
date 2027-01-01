@@ -1,5 +1,9 @@
 # Changelog
 
+## [Automated] - 2027-01-01
+### FEATURE
+- Graceful Shutdown with In‑Flight Request Drain: Adds a production‑ready graceful shutdown mechanism that stops accepting new connections, waits for all in‑flight requests to finish, and then closes the server. This prevents dropped requests during deployments or crashes and improves reliability.
+
 ## [Automated] - 2026-12-31
 ### FEATURE
 - Add Built‑in Request/Response Logging Middleware: Introduce a lightweight, configurable logging middleware that captures request method, URL, status code, response time, and optional request/response bodies. This gives developers insight into traffic patterns and aids debugging without adding external dependencies.

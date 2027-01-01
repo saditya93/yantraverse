@@ -1,19 +1,19 @@
 {
-  "date": "2026-12-31",
+  "date": "2027-01-01",
   "category": "FEATURE",
-  "title": "Add Built‑in Request/Response Logging Middleware",
-  "description": "Introduce a lightweight, configurable logging middleware that captures request method, URL, status code, response time, and optional request/response bodies. This gives developers insight into traffic patterns and aids debugging without adding external dependencies.",
+  "title": "Graceful Shutdown with In‑Flight Request Drain",
+  "description": "Adds a production‑ready graceful shutdown mechanism that stops accepting new connections, waits for all in‑flight requests to finish, and then closes the server. This prevents dropped requests during deployments or crashes and improves reliability.",
   "complexity": 7,
   "estimatedLoc": 180,
   "filesAffected": [
-    "src/middleware/logger.js",
-    "src/app.js",
-    "test/logger.test.js"
+    "src/server.js",
+    "src/shutdown.js",
+    "test/shutdown.test.js"
   ],
   "testCases": [
-    "Logs correct method, URL, status, and response time for a successful GET request",
-    "Logs request and response bodies when body logging is enabled and respects size limits"
+    "Simulate SIGTERM while a long‑running route is processing; verify the server stops accepting new requests but resolves the existing request before exiting",
+    "Trigger shutdown with no active requests; verify the server closes immediately and exits with code 0"
   ],
-  "acceptance": "Middleware can be enabled via app.use(logger({body: true, maxBodySize: 1024})) and logs a JSON line to console for each request; logs do not affect response latency beyond <2ms on typical routes; logs are omitted when NODE_ENV=production unless explicitly forced; test suite validates log output format and configurable options.",
-  "reason": "Observability is a common pain point; adding native logging eliminates the need for third‑party packages, aligns with the zero‑dependency goal, and improves production monitoring and debugging efficiency."
+  "acceptance": "When a termination signal (SIGINT/SIGTERM) is received, the framework stops accepting new connections, waits up to a configurable timeout for all active requests to complete, logs the shutdown progress, and finally exits with a success code. If the timeout expires, remaining connections are forcibly terminated and an error is logged.",
+  "reason": "Deployments and unexpected crashes currently cause abrupt connection termination, leading to client errors and data loss. A graceful shutdown feature is essential for zero‑downtime releases and meets enterprise reliability expectations."
 }
