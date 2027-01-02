@@ -1,8 +1,8 @@
 {
-  "date": "2027-01-01",
+  "date": "2027-01-02",
   "category": "FEATURE",
-  "title": "Graceful Shutdown with In‑Flight Request Drain",
-  "description": "Adds a production‑ready graceful shutdown mechanism that stops accepting new connections, waits for all in‑flight requests to finish, and then closes the server. This prevents dropped requests during deployments or crashes and improves reliability.",
+  "title": "Add graceful shutdown with in‑flight request draining",
+  "description": "Implements a process‑level shutdown hook that stops accepting new connections, waits for ongoing requests to finish, and then exits. This prevents dropped requests during deployments and improves reliability in production environments.",
   "complexity": 7,
   "estimatedLoc": 180,
   "filesAffected": [
@@ -11,9 +11,9 @@
     "test/shutdown.test.js"
   ],
   "testCases": [
-    "Simulate SIGTERM while a long‑running route is processing; verify the server stops accepting new requests but resolves the existing request before exiting",
-    "Trigger shutdown with no active requests; verify the server closes immediately and exits with code 0"
+    "Simulate SIGTERM while multiple requests are pending and verify the server stops accepting new connections but completes all in‑flight requests before exiting",
+    "Force a shutdown with no pending requests and ensure the process exits immediately without errors"
   ],
-  "acceptance": "When a termination signal (SIGINT/SIGTERM) is received, the framework stops accepting new connections, waits up to a configurable timeout for all active requests to complete, logs the shutdown progress, and finally exits with a success code. If the timeout expires, remaining connections are forcibly terminated and an error is logged.",
-  "reason": "Deployments and unexpected crashes currently cause abrupt connection termination, leading to client errors and data loss. A graceful shutdown feature is essential for zero‑downtime releases and meets enterprise reliability expectations."
+  "acceptance": "When the process receives SIGINT or SIGTERM, the server stops accepting new connections, waits up to a configurable timeout for all active requests to finish, then exits with status 0; if the timeout expires, it force‑exits with status 1 and logs a warning",
+  "reason": "Ensures zero‑downtime deployments and protects clients from abrupt connection termination, addressing a critical production reliability gap"
 }

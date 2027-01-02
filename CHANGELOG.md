@@ -1,5 +1,9 @@
 # Changelog
 
+## [Automated] - 2027-01-02
+### FEATURE
+- Add graceful shutdown with in‑flight request draining: Implements a process‑level shutdown hook that stops accepting new connections, waits for ongoing requests to finish, and then exits. This prevents dropped requests during deployments and improves reliability in production environments.
+
 ## [Automated] - 2027-01-01
 ### FEATURE
 - Graceful Shutdown with In‑Flight Request Drain: Adds a production‑ready graceful shutdown mechanism that stops accepting new connections, waits for all in‑flight requests to finish, and then closes the server. This prevents dropped requests during deployments or crashes and improves reliability.
